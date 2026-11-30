@@ -248,6 +248,10 @@
     *{animation:none!important;transition:none!important}
   }
 </style>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<meta name="theme-color" content="#f48fb1">
+<meta name="mobile-web-app-capable" content="yes">
 </head>
 <body>
 <noscript><div style="padding:18px;text-align:center;font-weight:700">자바스크립트를 켜면 일정 목록이 나타나요.</div></noscript>
@@ -575,6 +579,13 @@
   tick();
   setInterval(tick, 20000);
 })();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  });
+}
 </script>
 </body>
 </html>
