@@ -248,8 +248,8 @@
     *{animation:none!important;transition:none!important}
   }
 </style>
-<link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" type="image/png" href="/icon-192.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" href="./icon-192.png">
 <meta name="theme-color" content="#f48fb1">
 <meta name="mobile-web-app-capable" content="yes">
 </head>
@@ -583,7 +583,7 @@
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(() => {});
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
   });
 }
 </script>
