@@ -285,13 +285,13 @@
   <section class="hero">
     <div class="hero-copy">
       <span class="live"><i class="dot"></i>비서실 가동 중</span>
-      <h2>오늘도 <em>조용히</em> 돌아가고 있어요</h2>
-      <p class="lede">마감 2건, 예약 3건, 루틴 8개를 챙기는 중이에요.</p>
+      <h2>오늘 밤 <em>한 건</em>만 넘기면 돼요</h2>
+      <p class="lede">마감 4건, 시험 2개, 루틴 8개를 챙기는 중이에요.</p>
       <div class="countdown">
         <div class="cd-row">
           <div>
-            <div class="cap">가장 가까운 마감 · 12/4(금) 01:59 (12/3 권장)</div>
-            <div class="cd-title">경영사례연구 팽경인 소감문</div>
+            <div class="cap">가장 가까운 마감 · 12/4(금) 01:59 · 오늘 밤 넘김</div>
+            <div class="cd-title">경영사례연구 류근민 과제</div>
           </div>
           <div class="cd-time"><b id="cdSub">1일 19시간</b><span>남음</span></div>
         </div>
@@ -311,8 +311,8 @@
       <div class="k">가장 급한 마감
         <span class="ic" style="background:#FFE7EE;color:#D23E64"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3 1.8"/></svg></span>
       </div>
-      <div class="v">팽경인 소감문</div>
-      <div class="s">12/4 01:59 마감 · PDF 제출</div>
+      <div class="v">류근민 과제</div>
+      <div class="s">12/4 01:59 마감 · PDF 제출만 남음</div>
     </button>
     <button class="stat" type="button" data-goto="study">
       <div class="k">이번 주 마감
@@ -325,8 +325,8 @@
       <div class="k">회신·확인 대기
         <span class="ic" style="background:var(--bluebg);color:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6.5h16v11H4z"/><path d="M4 7l8 6 8-6"/></svg></span>
       </div>
-      <div class="v">3<small>건</small></div>
-      <div class="s">연세안과 · 인증 · 한도</div>
+      <div class="v">4<small>건</small></div>
+      <div class="s">SayText · OpenRouter · ISIC</div>
     </button>
     <button class="stat" type="button" data-goto="routine">
       <div class="k">자동 루틴
@@ -359,7 +359,7 @@
   </section>
 
   <footer class="foot">
-    <div>체크한 항목과 테마는 이 기기에만 저장돼요. 2026-12-02 06:13 기준.</div>
+    <div>체크한 항목과 테마는 이 기기에만 저장돼요. 2026-12-03 06:20 기준.</div>
     <div class="r"><button class="ghost" id="reset" type="button">완료 초기화</button></div>
   </footer>
 </div>
@@ -377,26 +377,30 @@
   var CATNAME = {study:"학업·시험", life:"생활·택배", money:"투자·카드", routine:"루틴"};
 
   var ITEMS = [
-    {id:"s2", cat:"study", pin:"긴급", title:"경영사례연구 팽경인 대표님 소감문", when:"12/4 (금) 01:59", note:"12/3까지 작성 권장 · PDF 10점", tone:"urgent", badge:"D-2"},
-    {id:"s3", cat:"study", title:"경영사례연구 팀 프로젝트 (바이브 코딩 MVP)", when:"12/5 (토) 23:59", note:"산출물 4종 · 개인 로그 4쪽", tone:"soon", badge:"D-3"},
-    {id:"s4", cat:"study", title:"ESG 기말고사 · 회계감사 과제 11", when:"12/8 (화)", note:"310관 B603호 15:00 · 컴싸 필수", tone:"plain", badge:"D-6"},
-    {id:"s5", cat:"study", title:"회계감사(Ⅰ) 기말고사 · 과제 12", when:"12/15 (화) 13:30", note:"", tone:"plain", badge:"D-13"},
-    {id:"s6", cat:"study", title:"2학기 공식 기말시험 기간", when:"12/15 ~ 12/21", note:"", tone:"plain", badge:"기간"},
-    {id:"s7", cat:"study", title:"생활관 짐 싸기", when:"12/13 (일)", note:"퇴관 일주일 전", tone:"plain", badge:"미리"},
-    {id:"s8", cat:"study", title:"생활관 정기 퇴관", when:"12/20 ~ 12/21", note:"", tone:"plain", badge:"퇴관"},
+    {id:"s-paeng", cat:"study", title:"경영사례연구 팽경인 대표님 소감문", when:"12/4 (금) 01:59", note:"제출 완료 확인됨", tone:"auto", badge:"제출됨"},
+    {id:"s-ryu", cat:"study", pin:"긴급", title:"경영사례연구 류근민 대표님 과제", when:"12/4 (금) 01:59", note:"한글·영문 .docx/.pdf 완성 · 확인 후 PDF 제출", tone:"urgent", badge:"D-1"},
+    {id:"s-team", cat:"study", title:"경영사례연구 팀 프로젝트 (바이브 코딩 MVP)", when:"12/5 (토) 23:59", note:"산출물 4종 · 개인 로그 4쪽", tone:"soon", badge:"D-2"},
+    {id:"s-hw11", cat:"study", title:"회계감사(Ⅰ) 과제 11", when:"12/8 (화)", note:"", tone:"plain", badge:"D-5"},
+    {id:"s-hw12", cat:"study", title:"회계감사(Ⅰ) 과제 12", when:"12/15 (화)", note:"", tone:"plain", badge:"D-12"},
+    {id:"s-esg", cat:"study", title:"ESG 기말고사", when:"12/8 (화) 15:00~15:50", note:"310관 B603호 · 컴싸 필수", tone:"plain", badge:"D-5"},
+    {id:"s-audit", cat:"study", title:"회계감사(Ⅰ) 기말고사", when:"12/15 (화) 13:30~14:45", note:"", tone:"plain", badge:"D-12"},
+    {id:"s-pack", cat:"study", title:"생활관 짐 싸기", when:"12/13 (일)", note:"퇴관 일주일 전", tone:"plain", badge:"D-10"},
+    {id:"s-moveout", cat:"study", title:"생활관 정기 퇴관", when:"12/20 ~ 12/21", note:"", tone:"plain", badge:"D-17"},
 
-    {id:"l2", cat:"life", pin:"오늘", title:"연세안과 진료", when:"오늘(12/2 수) 12:00", note:"11:45 대기 확인 전화 예약됨", tone:"urgent", badge:"오늘 12:00"},
-    {id:"l6", cat:"life", pin:"오늘", title:"중앙대 도서관 스터디룸 예약", when:"오늘(12/2) · 12/5 15:00~17:00", note:"창의문화 06 · 3층 03 승인 완료", tone:"wait", badge:"오늘 15:00"},
-    {id:"l7", cat:"life", title:"무신사 무진장 겨울 블프 종료", when:"오늘(12/2 수) 23:59", note:"270 신발 4종 중 고르면 주문 준비", tone:"soon", badge:"오늘 마감"},
-    {id:"l3", cat:"life", title:"정승찬 점심 약속", when:"일정 조율 중", note:"피클 답장 기다리는 중", tone:"wait", badge:"회신 대기"},
-    {id:"l4", cat:"life", title:"캔바 무료체험 종료 확인", when:"12/5 · 12/10", note:"12/9 종료 예정 · 알림 예약됨", tone:"plain", badge:"알림"},
-    {id:"l5", cat:"life", title:"네이버 한달사용리뷰 확인", when:"12/10", note:"알림 예약됨", tone:"plain", badge:"알림"},
+    {id:"l-study", cat:"life", title:"중앙대 도서관 3층 스터디룸03", when:"12/5 (토) 15:00~17:00", note:"이제우·김덕운·박세연 · 팀 회의", tone:"wait", badge:"D-2"},
+    {id:"l-musinsa", cat:"life", title:"무신사 무진장 겨울 블프", when:"12/3 (목) 종일", note:"캘린더에 잡힌 세일 일정", tone:"plain", badge:"오늘"},
+    {id:"l-canva", cat:"life", title:"Canva Pro 90일 무료체험 종료", when:"12/9 (수)", note:"종료 전 해지 여부 결정", tone:"plain", badge:"D-6"},
+    {id:"l-nb", cat:"life", title:"뉴발란스 MyNB 앱 종료", when:"12/31 (목)", note:"미사용 포인트·쿠폰 소멸", tone:"soon", badge:"D-28"},
+    {id:"l-opu", cat:"life", title:"OpenPhoneUse 고정 서명키 APK", when:"전달 완료", note:"원작자 v0.0.10 배포 · 이슈 #45 진행 중", tone:"auto", badge:"전달됨"},
+    {id:"l-miniapp", cat:"life", title:"미니앱 2종 생성", when:"완료", note:"투자·카드 실적 트래커 · 피클 미니앱 스토어", tone:"auto", badge:"완료"},
+    {id:"l-saytext", cat:"life", title:"SayText 버그 수정 답장 확인", when:"대기", note:"첫 글자 잘림 수정 · 앱 재시작 후 확인", tone:"wait", badge:"확인 대기"},
+    {id:"l-openrouter", cat:"life", title:"OpenRouter 로그인 본인 여부", when:"12/2 06:15", note:"서울 Windows Chrome 접속 알림", tone:"wait", badge:"확인 필요"},
+    {id:"l-github", cat:"life", title:"GitHub Student Developer Pack", when:"제출 대기", note:"폰 브라우저로 서류 촬영·제출", tone:"wait", badge:"대기"},
+    {id:"l-isic", cat:"life", title:"ISIC 기존 카드 해지·QR 재신청", when:"대기", note:"", tone:"wait", badge:"대기"},
 
-    {id:"m1", cat:"money", title:"토스증권 보유 현황", when:"배당락 · FOMC 이후", note:"SPYM 2주 + JEPQ 2주 약 $281 · 잔여 $239.93", tone:"plain", badge:"추가 매수 대기"},
-    {id:"m2", cat:"money", title:"삼성 iD SELECT UP VISA 실적", when:"12/31까지", note:"30만 원 실적 필요", tone:"soon", badge:"D-29"},
-    {id:"m3", cat:"money", title:"모니모 마케팅 동의 유지", when:"2027-01-20까지", note:"", tone:"plain", badge:"유지"},
-    {id:"m4", cat:"money", title:"GitHub 학생 인증", when:"제출 대기", note:"폰 카메라로 서류 제출", tone:"wait", badge:"대기"},
-    {id:"m5", cat:"money", title:"FactChat 12월 1주차 한도 조정", when:"12월 1주차", note:"$110 한도", tone:"wait", badge:"조정"},
+    {id:"m-toss", cat:"money", title:"토스증권 보유 현황", when:"SPYM 2주 · JEPQ 2주", note:"남는 달러 $239.93 · 주식 알림 일시정지", tone:"plain", badge:"보유"},
+    {id:"m-samsung", cat:"money", title:"삼성 iD SELECT UP VISA 실적", when:"12/31 (목)까지", note:"30만 원 이상 결제 필요", tone:"soon", badge:"D-28"},
+    {id:"m-momon", cat:"money", title:"모니모 마케팅 동의 4개 유지", when:"2027-01-20까지", note:"", tone:"plain", badge:"유지"},
 
     {id:"r1", cat:"routine", title:"아침 브리핑", when:"매일 06:00", note:"흑석동 날씨 시간대별 + 308관 식단", tone:"auto", badge:"자동"},
     {id:"r2", cat:"routine", title:"녹내장 안약 알림", when:"매일 07:55 · 19:55", note:"", tone:"auto", badge:"자동"},
