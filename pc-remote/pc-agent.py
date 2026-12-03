@@ -2431,9 +2431,9 @@ def serve_file_raw(h, query):
 
 
 # ------------------------------------------------------------------ 자기 업데이트
-AGENT_VERSION = "3.1.0"
+AGENT_VERSION = "3.1.1"
 UPDATE_BASE = os.environ.get(
-    "PC_AGENT_UPDATE_BASE", "https://gukiya123-ship-it.github.io/pickle-office/pc-remote"
+    "PC_AGENT_UPDATE_BASE", "https://gukiya123-ship-it.github.io/pc-remote"
 ).rstrip("/")
 UPDATE_STATE = {"checked_at": 0.0, "remote": "", "error": "", "applied": ""}
 
