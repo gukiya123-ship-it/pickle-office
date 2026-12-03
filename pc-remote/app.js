@@ -932,6 +932,116 @@
     toast(want ? "드래그 고정 · 다시 누르면 놓아요" : "드래그를 놓았어요");
   });
 
+  /* ------------------------------------------------------------ 바로가기 */
+  var SC_DEFAULT = [
+    { name: "eClass", url: "https://eclass3.cau.ac.kr/", ic: "🎓" },
+    { name: "중앙대 포털", url: "https://mportal.cau.ac.kr/", ic: "🏫" },
+    { name: "YouTube", url: "https://www.youtube.com/", ic: "▶️" }
+  ];
+  var SC = { list: [], editing: false };
+
+  function loadShortcuts() {
+    var raw = store.get("shortcuts", "");
+    if (raw) {
+      try {
+        var arr = JSON.parse(raw);
+        if (Array.isArray(arr)) {
+          SC.list = arr.filter(function (x) { return x && x.name && x.url; }).slice(0, 9);
+          return;
+        }
+      } catch (e) {}
+    }
+    SC.list = SC_DEFAULT.slice();
+  }
+  function saveShortcuts() { store.set("shortcuts", JSON.stringify(SC.list)); }
+
+  function openUrl(url) {
+    sendAct({ type: "open_url", url: url });
+    toast("PC 브라우저에서 열어요");
+    haptic();
+  }
+
+  function renderShortcuts() {
+    var box = $("scList");
+    box.innerHTML = "";
+    box.classList.toggle("editing", SC.editing);
+    SC.list.forEach(function (item, idx) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "sc";
+      var ic = document.createElement("span");
+      ic.className = "ic";
+      ic.textContent = item.ic || "🌐";
+      var nm = document.createElement("span");
+      nm.textContent = item.name;
+      nm.style.overflow = "hidden";
+      nm.style.textOverflow = "ellipsis";
+      nm.style.whiteSpace = "nowrap";
+      nm.style.maxWidth = "100%";
+      b.appendChild(ic);
+      b.appendChild(nm);
+      b.addEventListener("click", function () { if (!SC.editing) openUrl(item.url); });
+      if (SC.editing) {
+        var x = document.createElement("button");
+        x.type = "button";
+        x.className = "x";
+        x.textContent = "✕";
+        x.setAttribute("aria-label", item.name + " 삭제");
+        x.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          SC.list.splice(idx, 1);
+          saveShortcuts();
+          renderShortcuts();
+          toast("삭제했어요");
+        });
+        b.appendChild(x);
+      }
+      box.appendChild(b);
+    });
+    if (SC.list.length < 9) {
+      var add = document.createElement("button");
+      add.type = "button";
+      add.className = "sc add";
+      var ai = document.createElement("span");
+      ai.className = "ic";
+      ai.textContent = "＋";
+      var an = document.createElement("span");
+      an.textContent = "사이트 추가";
+      add.appendChild(ai);
+      add.appendChild(an);
+      add.addEventListener("click", function () {
+        $("scForm").classList.remove("hide");
+        $("scName").focus();
+      });
+      box.appendChild(add);
+    }
+    setText("scHint", SC.list.length + "개 · 편집으로 삭제");
+  }
+
+  $("btnScEdit").addEventListener("click", function () {
+    SC.editing = !SC.editing;
+    $("btnScEdit").textContent = SC.editing ? "완료" : "편집";
+    renderShortcuts();
+  });
+  $("btnScSave").addEventListener("click", function () {
+    var name = $("scName").value.trim();
+    var url = $("scUrl").value.trim();
+    if (!name || !url) { toast("이름과 주소를 입력해 주세요.", true); return; }
+    if (!/^https?:\/\//i.test(url)) url = "https://" + url;
+    if (!/^https?:\/\/[^\s]{3,2000}$/i.test(url)) { toast("주소 형식이 올바르지 않아요.", true); return; }
+    if (SC.list.length >= 9) { toast("최대 9개까지 넣을 수 있어요.", true); return; }
+    SC.list.push({ name: name.slice(0, 20), url: url, ic: "🌐" });
+    saveShortcuts();
+    renderShortcuts();
+    $("scForm").classList.add("hide");
+    $("scName").value = "";
+    $("scUrl").value = "";
+    toast("바로가기를 추가했어요");
+  });
+  $("btnScCancel").addEventListener("click", function () {
+    $("scForm").classList.add("hide");
+  });
+
   /* ------------------------------------------------------------ 세그먼트 */
   function bindSeg(id, attr, fn) {
     var box = $(id);
@@ -999,8 +1109,24 @@
     stage.classList.toggle("fs", on);
     $("btnFsClose").style.display = on ? "block" : "none";
     document.documentElement.style.overflow = on ? "hidden" : "";
+    if (!on) {
+      try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen(); } catch (e) {}
+      try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {}
+    }
   }
-  $("btnFull").addEventListener("click", function () { setFull(true); });
+  async function goFullscreen(landscape) {
+    try {
+      if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+        await document.documentElement.requestFullscreen();
+      }
+    } catch (e) {}
+    if (landscape) {
+      try { if (screen.orientation && screen.orientation.lock) await screen.orientation.lock("landscape"); } catch (e) {}
+    }
+    setFull(true);
+  }
+  $("btnFull").addEventListener("click", function () { goFullscreen(false); });
+  $("btnLand").addEventListener("click", function () { goFullscreen(true); toast("가로 전체화면"); });
   $("btnFsClose").addEventListener("click", function () { setFull(false); });
 
   /* ------------------------------------------------------------ 창 */
@@ -1753,6 +1879,8 @@
     if (qToken) { S.token = qToken; store.set("token", qToken); }
     S.token = S.token || DEFAULT_TOKEN;
     if (qUrl) { S.url = String(qUrl).replace(/\/+$/, ""); store.set("url", S.url); }
+    loadShortcuts();
+    renderShortcuts();
     fillModels();
     setTab(tab && document.getElementById("pane-" + tab) ? tab : "screen");
     if ("serviceWorker" in navigator) {

@@ -15,7 +15,7 @@ cloudflared 가 없으면 안내만 남기고 로컬 서버는 계속 돈다.
 모든 요청은 Authorization: Bearer <토큰> 헤더가 있어야 한다. /health 도 예외가 아니다.
 토큰은 PC_AGENT_TOKEN 환경변수 > pc-agent-token.txt > 내장 기본값 순으로 쓴다.
 
-3.0 (직통 PWA 모드)
+3.1 (직통 PWA 모드)
   - CORS 전면 허용(브라우저 GitHub Pages 앱에서 바로 호출)
   - /ws        순수 표준라이브러리 WebSocket: 화면 프레임 푸시 + 조작 이벤트 0-오버헤드
   - /frame.jpg raw JPEG · /act 조작 후 raw JPEG 즉시 반환(1왕복)
@@ -45,12 +45,13 @@ import threading
 import time
 import urllib.error
 import urllib.request
+import webbrowser
 from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
 APP_NAME = "pickle-pc-agent"
-VERSION = "3.0"
+VERSION = "3.1"
 PORT = 8765
 MAX_JPEG_BYTES = 170 * 1024  # 미니앱 응답 상한(192KB) 안쪽으로 유지
 
@@ -1938,6 +1939,21 @@ def do_quick(cmd):
     return {"ok": True, "quick": name, "target": LAUNCH[name]}
 
 
+# ------------------------------------------------------------------ URL 열기
+URL_RE = re.compile(r"^https?://[^\s<>\"']{4,2000}$", re.I)
+
+
+def do_open_url(url):
+    """PC 기본 브라우저로 URL 을 연다(단축 버튼용)."""
+    url = str(url or "").strip()
+    if not URL_RE.match(url):
+        raise ValueError("주소는 http:// 또는 https:// 로 시작해야 합니다.")
+    if DRY_RUN:
+        return {"ok": True, "dry_run": True, "url": url}
+    ok = webbrowser.open(url, new=2)
+    return {"ok": bool(ok), "opened": bool(ok), "url": url}
+
+
 # ------------------------------------------------------------------ 셸
 SHELL_MAX_OUT = 12_000
 
@@ -2049,6 +2065,8 @@ def perform_action(body):
         if not cmd:
             raise ValueError("실행할 명령을 입력해 주세요.")
         return do_exec(cmd, bool(body.get("bg")))
+    if kind == "open_url":
+        return do_open_url(body.get("url") or body.get("cmd"))
     if kind == "shell":
         return do_shell(body.get("cmd"), body.get("shell") or "cmd", body.get("timeout") or 8)
     raise ValueError("알 수 없는 조작입니다: {}".format(kind or "(없음)"))
@@ -2413,7 +2431,7 @@ def serve_file_raw(h, query):
 
 
 # ------------------------------------------------------------------ 자기 업데이트
-AGENT_VERSION = "3.0.0"
+AGENT_VERSION = "3.1.0"
 UPDATE_BASE = os.environ.get(
     "PC_AGENT_UPDATE_BASE", "https://gukiya123-ship-it.github.io/pickle-office/pc-remote"
 ).rstrip("/")
@@ -3022,7 +3040,7 @@ class Handler(BaseHTTPRequestHandler):
                     "python": platform.python_version(),
                     "screen": {"w": size.get("w", 0), "h": size.get("h", 0)},
                     "downloads": downloads_dir(),
-                    "caps": ["sysinfo", "windows", "clipboard", "files", "quick", "shell", "screenshot", "action_shot", "ws", "frame", "raw_upload", "raw_download", "ai"],
+                    "caps": ["sysinfo", "windows", "clipboard", "files", "quick", "shell", "open_url", "screenshot", "action_shot", "ws", "frame", "raw_upload", "raw_download", "ai"],
                     "modes": sorted(MODE_PRESETS.keys()),
                     "agent_version": AGENT_VERSION,
                     "update": {"remote": UPDATE_STATE.get("remote") or "", "error": UPDATE_STATE.get("error") or ""},
@@ -3352,6 +3370,8 @@ class Handler(BaseHTTPRequestHandler):
                 )
             elif path == "/quick":
                 result = do_quick(body.get("cmd") or body.get("action"))
+            elif path == "/open_url":
+                result = do_open_url(body.get("url") or body.get("cmd"))
             elif path == "/shell":
                 result = do_shell(
                     body.get("cmd"), body.get("shell") or "cmd", body.get("timeout") or 8

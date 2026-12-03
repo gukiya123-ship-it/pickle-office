@@ -1,5 +1,5 @@
 {
-  "version": "3.0.0",
+  "version": "3.1.0",
   "url": "https://gukiya123-ship-it.github.io/pickle-office/pc-remote/pc-agent.py",
-  "notes": "직통 WebSocket + CORS + raw upload + 프로 기능"
+  "notes": "WebSocket 직통·raw 업로드·바로가기(open_url)·프로 기능"
 }

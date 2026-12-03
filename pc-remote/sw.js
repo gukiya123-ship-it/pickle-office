@@ -1,9 +1,9 @@
 /* PC 원격제어 PWA 서비스 워커 — 껍데기만 캐시하고 PC 연결은 항상 직접 */
-const CACHE = "pc-remote-v3-0-2";
+const CACHE = "pc-remote-v3-1-0";
 const SHELL = [
   "./",
   "./index.html",
-  "./app.js?v=3.0.2",
+  "./app.js?v=3.1.0",
   "./manifest.webmanifest",
   "./icon-192.png",
   "./icon-512.png"

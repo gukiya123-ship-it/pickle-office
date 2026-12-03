@@ -355,6 +355,57 @@
   .kv{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:6px 0;border-bottom:1px dashed var(--line)}
   .kv:last-child{border-bottom:0}
   .kv b{font-weight:700;font-variant-numeric:tabular-nums}
+
+  /* ---------- 바로가기 ---------- */
+  .shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .sc{
+    position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    min-height:58px;border:1px solid var(--line2);background:var(--card2);border-radius:13px;
+    font-weight:800;font-size:12.5px;padding:9px 6px;cursor:pointer;text-align:center;line-height:1.2;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .sc .ic{font-size:20px;line-height:1}
+  .sc.add{border-style:dashed;color:var(--muted);font-size:12px}
+  .sc .x{
+    position:absolute;top:-7px;right:-7px;width:24px;height:24px;border-radius:50%;
+    background:var(--err);color:#fff;border:2px solid var(--card);font-size:12px;padding:0;
+    display:none;place-items:center;line-height:1;
+  }
+  .shortcuts.editing .sc .x{display:grid}
+  .shortcuts.editing .sc{opacity:.92}
+
+  /* ---------- 큰 폰(S26급) 화면에 맞춘 터치 크기 ---------- */
+  @media (max-width: 760px){
+    body{font-size:16px}
+    button{min-height:46px;padding:11px 14px;font-size:14px;border-radius:12px}
+    button.small{min-height:36px;padding:7px 11px;font-size:12.5px;border-radius:10px}
+    .icon-btn{width:44px;height:44px;font-size:18px}
+    nav.tabs{padding:9px 10px;gap:7px}
+    nav.tabs button{padding:10px 14px;font-size:13.5px;min-height:42px}
+    .seg button{min-height:38px;padding:8px 12px;font-size:12.5px}
+    input[type=text],input[type=password],textarea,select{min-height:46px;font-size:15px}
+    .chip{padding:10px 10px;border-radius:13px}
+    .chip b{font-size:18px}
+    .chip .lbl{font-size:11px}
+    .screen-tools{gap:8px}
+    .screen-wrap{min-height:220px}
+    .keybar button{min-height:44px;padding:10px 13px;font-size:12.5px}
+    .pad{height:248px}
+    .pad .pad-tip{font-size:13px}
+    .pad-btns button{min-height:50px;font-size:13px}
+    .quick-grid button{min-height:66px;font-size:13px}
+    .quick-grid button .ic{font-size:22px}
+    .item{padding:11px 11px}
+    .item .t{font-size:14px}
+    .item .s{font-size:11.5px}
+    .sc{min-height:66px;font-size:13px}
+    .sc .ic{font-size:22px}
+    .card{padding:13px}
+    .card h2{font-size:12.5px}
+  }
+  @media (min-width: 761px){
+    .pad{height:200px}
+  }
 </style>
 </head>
 <body data-tab="screen">
@@ -393,6 +444,18 @@
       <div class="hostline" id="hostLine"><span>PC에 연결하는 중…</span></div>
     </div>
 
+    <div class="card" id="scCard">
+      <h2>⚡ 바로가기 <span class="sub" id="scHint">eClass · 포털 · YouTube</span><span class="spacer"></span>
+        <button class="small" id="btnScEdit">편집</button>
+      </h2>
+      <div class="shortcuts" id="scList"></div>
+      <div class="hide" id="scForm" style="margin-top:9px">
+        <input type="text" id="scName" placeholder="이름 (예: eClass)" autocomplete="off">
+        <input type="text" id="scUrl" placeholder="https://..." inputmode="url" autocapitalize="off" spellcheck="false" style="margin-top:6px">
+        <div class="row" style="margin-top:7px"><button class="primary" id="btnScSave">추가</button><button id="btnScCancel">취소</button></div>
+      </div>
+    </div>
+
     <div class="screen-stage" id="screenStage">
       <div class="card" style="padding:10px">
         <div class="screen-tools">
@@ -414,6 +477,7 @@
             <button data-zoom="2">2x</button>
           </div>
           <button class="icon-btn" id="btnFull" title="전체화면" aria-label="전체화면">⛶</button>
+          <button class="icon-btn" id="btnLand" title="가로 전체화면" aria-label="가로 전체화면">↔</button>
           <button class="icon-btn" id="btnFsClose" title="전체화면 닫기" aria-label="전체화면 닫기" style="display:none">✕</button>
         </div>
 
@@ -699,7 +763,7 @@
 
       <div class="card">
         <h2>ℹ️ 정보</h2>
-        <div class="kv"><span>앱</span><b>PC 원격제어 3.0</b></div>
+        <div class="kv"><span>앱</span><b>PC 원격제어 3.1</b></div>
         <div class="kv"><span>연결 방식</span><b>WebSocket 직통</b></div>
         <div class="kv"><span>주소</span><b id="infoUrl" style="max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">–</b></div>
       </div>
@@ -708,6 +772,6 @@
 </main>
 
 <div class="toast" id="toast"></div>
-<script src="./app.js?v=3.0.2"></script>
+<script src="./app.js?v=3.1.0"></script>
 </body>
 </html>
