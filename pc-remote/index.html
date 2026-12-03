@@ -410,7 +410,7 @@
           <div class="ripple b" id="rippleB"></div>
           <div class="dragline" id="dragLine"></div>
           <div class="screen-empty" id="screenEmpty">
-            <b>PC에 연결하는 중이에요</b>
+            <b id="emptyTitle">PC에 연결하는 중이에요</b>
             <span id="emptySub">PC 전원이 켜져 있고 pc-agent.py가 실행 중이면 자동으로 붙어요.</span>
             <div class="guide">
               <b style="font-size:12px;color:#cfe2f5">처음 한 번만</b>
@@ -497,7 +497,7 @@
           <div class="progline"><span id="upSpeed">–</span><span id="upEta"></span></div>
         </div>
         <div class="list" id="upDone" style="margin-top:9px"></div>
-        <p class="hint" style="margin:8px 0 0">저장 위치: PC의 Downloads\PickleRemote</p>
+        <p class="hint" id="upWhere" style="margin:8px 0 0">저장 위치: PC의 Downloads\PickleRemote</p>
       </div>
 
       <div class="card">
@@ -652,6 +652,10 @@
 
       <div class="card">
         <h2>🖥️ PC 에이전트</h2>
+        <div class="warnbox hide" id="legacyBox" style="margin-top:0">
+          PC 에이전트가 3.0 미만이에요. 새 파일을 한 번만 덮어쓰면 그다음부터는 자동 업데이트돼요.
+          <div style="margin-top:7px"><a id="legacyLink" href="https://gukiya123-ship-it.github.io/pickle-office/pc-remote/pc-agent.py" download="pc-agent.py" style="font-weight:800">pc-agent.py 내려받기</a> → 기존 파일에 덮어쓰고 다시 실행</div>
+        </div>
         <div class="kv"><span>버전</span><b id="agentVer">–</b></div>
         <div class="kv"><span>호스트</span><b id="agentHost">–</b></div>
         <div class="kv"><span>업데이트</span><b id="updateState">–</b></div>

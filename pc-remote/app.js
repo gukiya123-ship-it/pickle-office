@@ -189,10 +189,13 @@
     setText("connStatus", "연결됨: " + (h.host || "PC") + " · " + (h.os || "") + " · 에이전트 " + (h.agent_version || h.version || "?"));
     $("connStatus").className = "statusline ok";
     setText("agentVer", (h.agent_version || h.version || "?") + " (" + (h.version || "?") + ")");
+    var major = parseInt(String(h.version || "0").split(".")[0], 10) || 0;
+    var legacy = $("legacyBox");
+    if (legacy) legacy.classList.toggle("hide", major >= 3);
     setText("agentHost", h.host || "–");
     setText("infoUrl", S.url);
     setText("dashHost", h.host || "–");
-    if (h.downloads) setText("upSummary", "저장 위치: " + h.downloads);
+    if (h.downloads) setText("upWhere", "저장 위치: " + h.downloads);
     return h;
   }
 
@@ -384,6 +387,7 @@
     var box = $("screenEmpty");
     if (!msg) { box.classList.add("hide"); return; }
     box.classList.remove("hide");
+    setText("emptyTitle", S.online ? "화면을 기다리는 중이에요" : "PC에 연결하는 중이에요");
     if (msg) setText("emptySub", msg);
   }
 
