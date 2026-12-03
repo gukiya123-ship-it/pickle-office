@@ -1,0 +1,23 @@
+{
+  "name": "PC 원격제어",
+  "short_name": "PC제어",
+  "description": "내 PC 화면을 폰에서 보고, 만지고, 파일까지 주고받는 초고속 직통 원격제어",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "fullscreen", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#0b1017",
+  "theme_color": "#0b1017",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "PC 화면", "url": "./?tab=screen", "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }] },
+    { "name": "파일 보내기", "url": "./?tab=files", "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }] }
+  ]
+}
