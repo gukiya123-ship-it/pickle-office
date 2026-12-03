@@ -32,7 +32,7 @@
     mode: store.get("mode", "turbo"),
     fps: Number(store.get("fps", "1.7")),
     tap: store.get("tap", "left"),
-    padSens: Number(store.get("sens", "1")),
+    padSens: Math.min(4, Math.max(1, Number(store.get("sens", "2.2")) || 2.2)),
     model: store.get("model", "claude-haiku-5.5"),
     zoom: 1,
     ws: null,
@@ -748,95 +748,181 @@
 
   /* ------------------------------------------------------------ 마우스 패드 */
   var pad = $("pad"), padDot = $("padDot"), padPos = $("padPos");
-  var PAD = { on: false, id: null, lastX: 0, lastY: 0, accX: 0, accY: 0, moved: 0, t0: 0, timer: 0, sending: false, lock: false };
+  var PAD = {
+    on: false, id: null, pointers: new Map(), lastX: 0, lastY: 0, accX: 0, accY: 0,
+    moved: 0, t0: 0, timer: 0, sending: false, lock: false,
+    scroll: false, scrAcc: 0, scrTimer: 0, twoY: 0, twoMoved: 0, twoT0: 0
+  };
 
-  function padGain() { return 3.2 * (S.padSens || 1); }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function padGain() { return clamp(Number(S.padSens) || 2.2, 1, 4); }
+
   function schedulePadFlush() {
     if (PAD.timer) return;
-    PAD.timer = setTimeout(function () { PAD.timer = 0; flushPad(); }, 45);
+    PAD.timer = setTimeout(function () { PAD.timer = 0; flushPad(); }, 30);
   }
-  function flushPad() {
-    if (PAD.sending) { schedulePadFlush(); return; }
-    var dx = Math.round(PAD.accX), dy = Math.round(PAD.accY);
-    if (!dx && !dy) return;
-    PAD.accX -= dx; PAD.accY -= dy;
-    PAD.sending = true;
-    if (S.screenW) {
-      S.curX = Math.max(0, Math.min(S.screenW - 1, S.curX + dx));
-      S.curY = Math.max(0, Math.min(S.screenH - 1, S.curY + dy));
-      setGhost(S.curX / Math.max(1, S.screenW - 1), S.curY / Math.max(1, S.screenH - 1));
-    }
-    var payload = { type: "move", dx: dx, dy: dy };
-    var p;
+
+  function sendMove(dx, dy) {
     if (S.wsReady && S.ws && S.ws.readyState === 1) {
-      payload.t = "act";
-      payload.id = ++S.actId;
-      try { S.ws.send(JSON.stringify(payload)); p = Promise.resolve(); }
-      catch (e) { p = actHttp({ type: "move", dx: dx, dy: dy }); }
-    } else {
-      p = actHttp({ type: "move", dx: dx, dy: dy });
+      try {
+        S.ws.send(JSON.stringify({ t: "act", id: ++S.actId, type: "move", dx: dx, dy: dy }));
+        return;
+      } catch (e) {}
     }
-    p.catch(function () {}).then(function () {
+    if (PAD.sending) { PAD.accX += dx; PAD.accY += dy; return; }
+    PAD.sending = true;
+    actHttp({ type: "move", dx: dx, dy: dy }).catch(function () {}).then(function () {
       PAD.sending = false;
       if (Math.abs(PAD.accX) >= 1 || Math.abs(PAD.accY) >= 1) schedulePadFlush();
     });
   }
+
+  function flushPad() {
+    var dx = Math.round(PAD.accX), dy = Math.round(PAD.accY);
+    if (!dx && !dy) return;
+    PAD.accX -= dx; PAD.accY -= dy;
+    if (S.screenW) {
+      S.curX = clamp(S.curX + dx, 0, S.screenW - 1);
+      S.curY = clamp(S.curY + dy, 0, S.screenH - 1);
+      setGhost(S.curX / Math.max(1, S.screenW - 1), S.curY / Math.max(1, S.screenH - 1));
+    }
+    sendMove(dx, dy);
+  }
+
+  function flushScroll() {
+    var dy = Math.round(PAD.scrAcc);
+    if (!dy) return;
+    PAD.scrAcc -= dy;
+    if (S.wsReady && S.ws && S.ws.readyState === 1) {
+      try { S.ws.send(JSON.stringify({ t: "act", id: ++S.actId, type: "scroll", dy: dy })); return; } catch (e) {}
+    }
+    actHttp({ type: "scroll", dy: dy }).catch(function () {});
+  }
+
   function padDotAt(ev) {
     var r = pad.getBoundingClientRect();
     padDot.style.left = (ev.clientX - r.left) + "px";
     padDot.style.top = (ev.clientY - r.top) + "px";
     padDot.classList.add("show");
   }
+
+  function twoAvgY() {
+    var sum = 0, n = 0;
+    PAD.pointers.forEach(function (p) { sum += p.y; n += 1; });
+    return n ? sum / n : 0;
+  }
+
   pad.addEventListener("pointerdown", function (ev) {
     if (ev.pointerType === "mouse" && ev.button !== 0) return;
     if (ev.pointerType !== "mouse") ev.preventDefault();
-    PAD.on = true; PAD.id = ev.pointerId;
-    PAD.lastX = ev.clientX; PAD.lastY = ev.clientY;
-    PAD.accX = 0; PAD.accY = 0; PAD.moved = 0; PAD.t0 = Date.now();
+    PAD.pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
     try { pad.setPointerCapture(ev.pointerId); } catch (e) {}
     pad.classList.add("on");
-    padDotAt(ev);
+    if (PAD.pointers.size === 1) {
+      PAD.on = true; PAD.id = ev.pointerId;
+      PAD.lastX = ev.clientX; PAD.lastY = ev.clientY;
+      PAD.accX = 0; PAD.accY = 0; PAD.moved = 0; PAD.t0 = Date.now();
+      PAD.scroll = false;
+      padDotAt(ev);
+    } else if (PAD.pointers.size === 2) {
+      PAD.scroll = true;
+      PAD.scrAcc = 0;
+      PAD.twoY = twoAvgY();
+      PAD.twoMoved = 0;
+      PAD.twoT0 = Date.now();
+      padDotAt(ev);
+    }
   });
+
   pad.addEventListener("pointermove", function (ev) {
-    if (!PAD.on || ev.pointerId !== PAD.id) return;
+    if (!PAD.pointers.has(ev.pointerId)) return;
     if (ev.pointerType !== "mouse") ev.preventDefault();
-    var dx = ev.clientX - PAD.lastX, dy = ev.clientY - PAD.lastY;
+    PAD.pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+
+    if (PAD.scroll && PAD.pointers.size >= 2) {
+      var y = twoAvgY();
+      var d = y - PAD.twoY;
+      PAD.twoY = y;
+      PAD.twoMoved += Math.abs(d);
+      PAD.scrAcc += d * 12;
+      if (!PAD.scrTimer) {
+        PAD.scrTimer = setTimeout(function () { PAD.scrTimer = 0; flushScroll(); }, 30);
+      }
+      padDotAt(ev);
+      return;
+    }
+
+    if (!PAD.on || ev.pointerId !== PAD.id) return;
+    var dx = ev.clientX - PAD.lastX;
+    var dy = ev.clientY - PAD.lastY;
     PAD.lastX = ev.clientX; PAD.lastY = ev.clientY;
     PAD.moved += Math.abs(dx) + Math.abs(dy);
-    var g = padGain();
-    PAD.accX = Math.max(-500, Math.min(500, PAD.accX + dx * g));
-    PAD.accY = Math.max(-500, Math.min(500, PAD.accY + dy * g));
-    if (S.screenW && (Math.abs(PAD.accX) > 1 || Math.abs(PAD.accY) > 1)) {
-      S.curX = Math.max(0, Math.min(S.screenW - 1, S.curX + Math.round(PAD.accX)));
-      S.curY = Math.max(0, Math.min(S.screenH - 1, S.curY + Math.round(PAD.accY)));
-      setGhost(S.curX / Math.max(1, S.screenW - 1), S.curY / Math.max(1, S.screenH - 1));
-    }
-    padDotAt(ev);
+    // 감도(1.0~4.0) × 속도 가속(빠르게 끌수록 더 크게)
+    var speed = Math.sqrt(dx * dx + dy * dy);
+    var accel = 1 + Math.min(1.6, speed / 16);
+    var g = padGain() * accel;
+    PAD.accX = clamp(PAD.accX + dx * g, -2000, 2000);
+    PAD.accY = clamp(PAD.accY + dy * g, -2000, 2000);
     schedulePadFlush();
+    padDotAt(ev);
   });
+
   function padRelease(ev) {
-    if (!PAD.on) return;
-    if (ev && ev.pointerId !== PAD.id) return;
-    PAD.on = false; PAD.id = null;
+    if (ev && ev.pointerId != null) PAD.pointers.delete(ev.pointerId);
+    if (ev && ev.pointerType !== "mouse") { try { ev.preventDefault(); } catch (e) {} }
+
+    if (PAD.pointers.size === 1 && PAD.scroll) {
+      // 두 손가락 중 하나만 떼면 남은 손가락으로 이동 모드 복귀
+      PAD.scroll = false;
+      var rest = null;
+      PAD.pointers.forEach(function (p, id) { rest = { id: id, x: p.x, y: p.y }; });
+      if (rest) {
+        PAD.on = true; PAD.id = rest.id;
+        PAD.lastX = rest.x; PAD.lastY = rest.y;
+        PAD.accX = 0; PAD.accY = 0; PAD.moved = 999;
+      }
+      return;
+    }
+    if (PAD.pointers.size > 0) return;
+
     pad.classList.remove("on");
     padDot.classList.remove("show");
     clearTimeout(PAD.timer); PAD.timer = 0;
-    if (Math.abs(PAD.accX) >= 1 || Math.abs(PAD.accY) >= 1) flushPad();
-    var tap = PAD.moved < 10 && (Date.now() - PAD.t0) < 500 && !PAD.lock;
-    if (tap) { sendAct({ type: "mouse_btn", button: "left", action: "click" }); haptic(); }
+
+    if (PAD.scroll) {
+      flushScroll();
+      clearTimeout(PAD.scrTimer); PAD.scrTimer = 0;
+      if (PAD.twoMoved < 14 && Date.now() - PAD.twoT0 < 400 && !PAD.lock) {
+        sendMouse("right", "click");
+      }
+      PAD.scroll = false;
+    } else {
+      if (Math.abs(PAD.accX) >= 1 || Math.abs(PAD.accY) >= 1) flushPad();
+      var tap = PAD.moved < 10 && (Date.now() - PAD.t0) < 500 && !PAD.lock;
+      if (tap) { sendMouse("left", "click"); haptic(); }
+    }
+    PAD.on = false; PAD.id = null;
   }
   pad.addEventListener("pointerup", padRelease);
   pad.addEventListener("pointercancel", padRelease);
+  pad.addEventListener("contextmenu", function (ev) { ev.preventDefault(); });
+  // 모바일 브라우저가 패드 터치를 스크롤/새로고침으로 가로채지 않게
+  ["touchstart", "touchmove", "touchend"].forEach(function (name) {
+    pad.addEventListener(name, function (ev) {
+      if (ev.touches && ev.touches.length >= 1) ev.preventDefault();
+    }, { passive: false });
+  });
 
   function padBtn(button, action) {
     sendAct({ type: "mouse_btn", button: button, action: action });
     haptic();
   }
+  function sendMouse(button, action) { padBtn(button, action); }
   $("btnPadLeft").addEventListener("click", function () { padBtn("left", "click"); });
   $("btnPadDouble").addEventListener("click", function () { padBtn("left", "double"); });
   $("btnPadRight").addEventListener("click", function () { padBtn("right", "click"); });
-  $("btnPadWheelUp").addEventListener("click", function () { sendAct({ type: "scroll", dy: 360 }); });
-  $("btnPadWheelDown").addEventListener("click", function () { sendAct({ type: "scroll", dy: -360 }); });
+  $("btnPadWheelUp").addEventListener("click", function () { sendAct({ type: "scroll", dy: 420 }); });
+  $("btnPadWheelDown").addEventListener("click", function () { sendAct({ type: "scroll", dy: -420 }); });
   $("btnPadDrag").addEventListener("click", function () {
     var want = !PAD.lock;
     PAD.lock = want;
@@ -869,7 +955,6 @@
     $("tapHint").textContent = "화면을 톡 누르면 그 자리를 " + t + "해요. 리플은 즉시, PC 반영은 1왕복.";
     wrap.style.touchAction = tap === "drag" ? "none" : "manipulation";
   });
-  bindSeg("padSens", "sens", function (v) { S.padSens = Number(v); store.set("sens", v); });
 
   // 저장된 값 복원
   (function restoreSegs() {
@@ -880,6 +965,16 @@
     var tapBtns = $("tapSeg").querySelectorAll("button");
     tapBtns.forEach(function (b) { b.classList.toggle("on", b.dataset.tap === S.tap); });
     wrap.style.touchAction = S.tap === "drag" ? "none" : "manipulation";
+    var range = $("padSensRange");
+    if (range) {
+      range.value = String(clamp(Number(S.padSens) || 2.2, 1, 4));
+      setText("padSensVal", Number(range.value).toFixed(1) + "x");
+      range.addEventListener("input", function () {
+        S.padSens = Number(range.value) || 2.2;
+        store.set("sens", S.padSens);
+        setText("padSensVal", Number(S.padSens).toFixed(1) + "x");
+      });
+    }
   })();
 
   /* ------------------------------------------------------------ 줌 / 전체화면 */

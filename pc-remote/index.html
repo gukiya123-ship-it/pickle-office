@@ -232,6 +232,7 @@
   .pad-block{margin-top:11px; border-top:1px dashed var(--line); padding-top:11px}
   .pad{
     position:relative;height:160px;border-radius:13px;overflow:hidden;touch-action:none;
+    overscroll-behavior:contain;-webkit-user-drag:none;
     user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
     border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));
     background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--accent) 12%,var(--card2)),var(--card2) 72%);
@@ -248,6 +249,19 @@
   .pad-btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
   .pad-btns button{padding:11px 6px;font-size:12px}
   .pad-btns button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .sens{display:flex;align-items:center;gap:7px;min-width:0}
+  .sens input[type=range]{
+    -webkit-appearance:none;appearance:none;width:86px;height:4px;border-radius:99px;
+    background:var(--line2);outline:none;padding:0;border:0;
+  }
+  .sens input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:16px;height:16px;border-radius:50%;
+    background:var(--accent);border:2px solid var(--card);box-shadow:0 1px 4px rgba(0,0,0,.4);
+  }
+  .sens input[type=range]::-moz-range-thumb{
+    width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid var(--card);
+  }
+  .sens b{font-size:11.5px;color:var(--accent);min-width:34px;text-align:right}
 
   /* ---------- lists ---------- */
   .list{display:flex;flex-direction:column;gap:6px}
@@ -446,15 +460,15 @@
     </div>
 
     <div class="card pad-block" style="margin-top:0">
-      <h2>🖱️ 마우스 패드 <span class="sub">끌면 이동 · 톡 치면 클릭</span><span class="spacer"></span>
-        <div class="seg" id="padSens" role="group" aria-label="패드 감도">
-          <button data-sens="0.5">느리게</button>
-          <button data-sens="1" class="on">보통</button>
-          <button data-sens="1.9">빠르게</button>
+      <h2>🖱️ 마우스 패드 <span class="sub">끌면 이동 · 톡은 클릭</span><span class="spacer"></span>
+        <div class="sens">
+          <span class="hint">감도</span>
+          <input type="range" id="padSensRange" min="1" max="4" step="0.1" value="2.2" aria-label="패드 감도">
+          <b class="mono" id="padSensVal">2.2x</b>
         </div>
       </h2>
       <div class="pad" id="pad">
-        <span class="pad-tip">여기서 끌어 마우스를 움직여요<br>가볍게 톡 치면 좌클릭</span>
+        <span class="pad-tip">한 손가락 끌기 = 마우스 이동 · 톡 = 좌클릭<br>두 손가락 끌기 = 스크롤 · 두 손가락 톡 = 우클릭</span>
         <span class="pad-pos" id="padPos"></span>
         <span class="pad-dot" id="padDot"></span>
       </div>
@@ -694,6 +708,6 @@
 </main>
 
 <div class="toast" id="toast"></div>
-<script src="./app.js?v=3.0.1"></script>
+<script src="./app.js?v=3.0.2"></script>
 </body>
 </html>
