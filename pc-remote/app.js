@@ -238,9 +238,16 @@
           return;
         }
       }
-      showEmpty("");
-      openWS();
-      if (S.fps) startHttpLoop(); else stopHttpLoop();
+      var major = parseInt(String((S.health.version || "0")).split(".")[0], 10) || 0;
+      if (major >= 3) {
+        showEmpty("");
+        openWS();
+        if (S.fps) startHttpLoop(); else stopHttpLoop();
+      } else {
+        S.wsReady = false;
+        setPill("에이전트 업데이트 필요", "warn");
+        showEmpty("PC 에이전트가 " + (S.health.version || "2.2") + "예요. 설정 → PC 에이전트에서 새 파일을 한 번만 덮어쓰면 바로 연결돼요.");
+      }
       loadWindows();
     } finally {
       S.connecting = false;
@@ -271,6 +278,7 @@
     ws.onopen = function () {
       clearTimeout(guard);
       S.wsReady = true;
+      S.wsFails = 0;
       S.online = true;
       setOnline(true);
       sendCfg();
@@ -286,8 +294,10 @@
       S.wsReady = false;
       S.pingSent = 0;
       stopPing();
-      if (S.online) { startHttpLoop(); }
-      scheduleReconnect();
+      S.wsFails = (S.wsFails || 0) + 1;
+      if (S.online) startHttpLoop();
+      if (S.wsFails < 3) scheduleReconnect();
+      else setPill("HTTP 모드", "warn");
     };
     ws.onerror = function () {};
   }
@@ -438,6 +448,11 @@
       }
       setPill("연결됨 · " + (S.health.host || "PC"), "ok");
     } catch (e) {
+      if (/없는 경로|not found|404/i.test(e.message || "")) {
+        setPill("에이전트 업데이트 필요", "warn");
+        showEmpty("PC 에이전트가 예전 버전이에요. 설정 → PC 에이전트에서 새 파일을 한 번만 덮어써 주세요.");
+        return;
+      }
       S.online = false;
       setPill("연결 끊김", "err");
       showEmpty(e.message);
