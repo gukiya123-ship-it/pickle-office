@@ -174,8 +174,10 @@
   .screen-wrap{
     position:relative; width:100%; aspect-ratio:16/9; min-height:170px; background:#05080c;
     border-radius:13px; overflow:hidden; display:flex; align-items:center; justify-content:center;
-    touch-action:manipulation; user-select:none; -webkit-user-select:none;
+    touch-action:none; overscroll-behavior:contain; user-select:none; -webkit-user-select:none;
+    -webkit-touch-callout:none;
   }
+  .screen-wrap.zoom{touch-action:pan-x pan-y}
   .screen-wrap.zoom{overflow:auto; align-items:flex-start; justify-content:flex-start}
   .screen-wrap img{
     width:100%; height:100%; object-fit:contain; display:block;
@@ -513,12 +515,11 @@
               <button data-tap="left" class="on">좌클릭</button>
               <button data-tap="right">우클릭</button>
               <button data-tap="double">더블</button>
-              <button data-tap="drag">드래그</button>
             </div>
           </div>
           <span class="hint mono" id="shotInfo">–</span>
         </div>
-        <p class="hint tap-hint" id="tapHint" style="margin:8px 0 0">화면을 톡 누르면 그 자리가 바로 클릭돼요. 리플은 즉시, PC 반영은 1왕복.</p>
+        <p class="hint tap-hint" id="tapHint" style="margin:8px 0 0">톡 = 좌클릭 · 길게(0.35초) = 우클릭 · 끌기 = 드래그 · 두 손가락 = 스크롤</p>
         <div class="keybar" id="keyBar"></div>
       </div>
     </div>
@@ -763,7 +764,7 @@
 
       <div class="card">
         <h2>ℹ️ 정보</h2>
-        <div class="kv"><span>앱</span><b>PC 원격제어 3.1</b></div>
+        <div class="kv"><span>앱</span><b>PC 원격제어 3.2</b></div>
         <div class="kv"><span>연결 방식</span><b>WebSocket 직통</b></div>
         <div class="kv"><span>주소</span><b id="infoUrl" style="max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">–</b></div>
       </div>
@@ -772,6 +773,6 @@
 </main>
 
 <div class="toast" id="toast"></div>
-<script src="./app.js?v=3.1.0"></script>
+<script src="./app.js?v=3.2.0"></script>
 </body>
 </html>

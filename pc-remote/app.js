@@ -684,45 +684,178 @@
     }
   }
 
-  var touch = { down: null, id: null };
+  /* ---- 화면 터치 제스처 (정밀) ---- */
+  var TP = {
+    pointers: new Map(),
+    start: null, last: null, t0: 0, moved: 0,
+    dragging: false, longFired: false, longTimer: 0,
+    two: false, twoY: 0, twoMoved: 0, twoT0: 0, scrAcc: 0, scrTimer: 0,
+    moveTimer: 0, lastMove: 0, lastTapAt: 0
+  };
+  var LONG_PRESS = 350;
+  var DRAG_START = 6;
+
+  function applyTouchAction() {
+    wrap.style.touchAction = S.zoom > 1 ? "pan-x pan-y" : "none";
+  }
+
+  function twoAvgScreenY() {
+    var sum = 0, n = 0;
+    TP.pointers.forEach(function (p) { sum += p.y; n += 1; });
+    return n ? sum / n : 0;
+  }
+
+  function cancelLongPress() {
+    clearTimeout(TP.longTimer);
+    TP.longTimer = 0;
+  }
+
+  function screenDragStart(p) {
+    TP.dragging = true;
+    sendAct({ type: "move", rx: p.rx, ry: p.ry });
+    sendAct({ type: "mouse_btn", button: "left", action: "down" });
+    haptic(12);
+    setGhost(p.rx, p.ry);
+  }
+  function screenDragMove(p) {
+    var now = Date.now();
+    if (now - TP.lastMove < 28) { TP.last = p; return; }
+    TP.lastMove = now;
+    sendAct({ type: "move", rx: p.rx, ry: p.ry });
+    setGhost(p.rx, p.ry);
+  }
+  function screenDragEnd() {
+    if (!TP.dragging) return;
+    TP.dragging = false;
+    sendAct({ type: "mouse_btn", button: "left", action: "up" });
+    haptic(8);
+  }
 
   wrap.addEventListener("pointerdown", function (ev) {
     if (ev.pointerType === "mouse" && ev.button !== 0) return;
-    if (!S.online && !S.url) { toast("PC에 연결하는 중이에요.", true); return; }
     var p = relPoint(ev);
     if (!p) return;
     if (ev.pointerType !== "mouse") ev.preventDefault();
-    touch.down = p;
-    touch.id = ev.pointerId;
     try { wrap.setPointerCapture(ev.pointerId); } catch (e) {}
+    TP.pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
     ripple(p, "a");
     setGhost(p.rx, p.ry);
+
+    if (TP.pointers.size === 1) {
+      TP.start = p; TP.last = p; TP.t0 = Date.now(); TP.moved = 0;
+      TP.dragging = false; TP.longFired = false; TP.two = false;
+      cancelLongPress();
+      TP.longTimer = setTimeout(function () {
+        if (TP.dragging || TP.moved >= DRAG_START || TP.pointers.size !== 1) return;
+        TP.longFired = true;
+        ripple(TP.start, "b");
+        sendAct({ type: "mouse_btn", button: "right", action: "click" });
+        haptic(30);
+      }, LONG_PRESS);
+    } else if (TP.pointers.size === 2) {
+      cancelLongPress();
+      if (TP.dragging) screenDragEnd();
+      TP.two = true;
+      TP.twoY = twoAvgScreenY();
+      TP.twoMoved = 0;
+      TP.twoT0 = Date.now();
+      TP.scrAcc = 0;
+    }
   });
 
-  wrap.addEventListener("pointerup", function (ev) {
-    var start = touch.down;
-    touch.down = null;
-    touch.id = null;
-    if (!start) return;
+  wrap.addEventListener("pointermove", function (ev) {
+    if (!TP.pointers.has(ev.pointerId)) return;
     if (ev.pointerType !== "mouse") ev.preventDefault();
-    var p = relPoint(ev) || start;
-    if (S.tap === "drag") {
-      var moved = Math.abs(p.cx - start.cx) + Math.abs(p.cy - start.cy);
-      ripple(p, "a");
-      if (moved < 12) {
-        sendAct({ type: "click", rx: p.rx, ry: p.ry, button: "left" });
-      } else {
-        ripple(p, "b");
-        drawDragLine(start, p);
-        sendAct({ type: "drag", rx1: start.rx, ry1: start.ry, rx2: p.rx, ry2: p.ry });
+    TP.pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+
+    if (TP.two && TP.pointers.size >= 2) {
+      var y = twoAvgScreenY();
+      var d = y - TP.twoY;
+      TP.twoY = y;
+      TP.twoMoved += Math.abs(d);
+      TP.scrAcc += d * 12;
+      if (!TP.scrTimer) {
+        TP.scrTimer = setTimeout(function () { TP.scrTimer = 0; flushScreenScroll(); }, 28);
       }
       return;
     }
-    sendAct({ type: "click", rx: p.rx, ry: p.ry, button: S.tap });
-    haptic();
+
+    if (!TP.start || ev.pointerId !== TP.pointers.keys().next().value) return;
+    var p = relPoint(ev);
+    if (!p) return;
+    var step = Math.abs(p.cx - TP.last.cx) + Math.abs(p.cy - TP.last.cy);
+    TP.moved += step;
+    TP.last = p;
+    if (!TP.dragging && TP.moved >= DRAG_START) {
+      cancelLongPress();
+      screenDragStart(TP.start);
+    }
+    if (TP.dragging) screenDragMove(p);
   });
 
-  wrap.addEventListener("pointercancel", function () { touch.down = null; touch.id = null; });
+  function flushScreenScroll() {
+    var dy = Math.round(TP.scrAcc);
+    if (!dy) return;
+    TP.scrAcc -= dy;
+    if (S.wsReady && S.ws && S.ws.readyState === 1) {
+      try { S.ws.send(JSON.stringify({ t: "act", id: ++S.actId, type: "scroll", dy: dy })); return; } catch (e) {}
+    }
+    actHttp({ type: "scroll", dy: dy }).catch(function () {});
+  }
+
+  function screenRelease(ev, canceled) {
+    if (ev && ev.pointerId != null) TP.pointers.delete(ev.pointerId);
+    if (ev && ev.pointerType !== "mouse") { try { ev.preventDefault(); } catch (e) {} }
+    cancelLongPress();
+
+    if (TP.pointers.size === 1 && TP.two) {
+      TP.two = false;
+      var rest = null;
+      TP.pointers.forEach(function (q, id) { rest = { id: id, x: q.x, y: q.y }; });
+      if (rest) {
+        TP.start = null; TP.moved = 999;
+      }
+      return;
+    }
+    if (TP.pointers.size > 0) return;
+
+    if (TP.two) {
+      flushScreenScroll();
+      clearTimeout(TP.scrTimer); TP.scrTimer = 0;
+      TP.two = false;
+    }
+
+    if (TP.dragging) { screenDragEnd(); }
+    else if (!TP.longFired && TP.start && TP.moved < DRAG_START && !canceled) {
+      var p = TP.last || TP.start;
+      var now = Date.now();
+      var isDouble = now - TP.lastTapAt < 320 &&
+        Math.abs(p.cx - (TP.lastTapCx || 0)) < 30 && Math.abs(p.cy - (TP.lastTapCy || 0)) < 30;
+      var button = S.tap || "left";
+      if (isDouble) {
+        // 첫 탭이 이미 좌클릭으로 들어갔으므로 두 번째 탭까지 같은 자리에서 빠르게 오면
+        // Windows 가 더블클릭으로 이어 받는다. (더블 모드면 두 번을 한 번에 보낸다)
+        if (button === "double") button = "double";
+        TP.lastTapAt = 0;
+      } else {
+        TP.lastTapAt = now; TP.lastTapCx = p.cx; TP.lastTapCy = p.cy;
+      }
+      sendAct({ type: "click", rx: p.rx, ry: p.ry, button: button });
+      haptic(8);
+    }
+    TP.start = null;
+    TP.moved = 0;
+    TP.longFired = false;
+  }
+
+  wrap.addEventListener("pointerup", function (ev) { screenRelease(ev, false); });
+  wrap.addEventListener("pointercancel", function (ev) { screenRelease(ev, true); });
+  wrap.addEventListener("contextmenu", function (ev) { ev.preventDefault(); });
+  ["touchstart", "touchmove", "touchend"].forEach(function (name) {
+    wrap.addEventListener(name, function (ev) {
+      if (S.zoom <= 1 && ev.cancelable) ev.preventDefault();
+    }, { passive: false });
+  });
 
   /* ------------------------------------------------------------ 키 */
   var KEYS = [
@@ -1061,9 +1194,9 @@
   });
   bindSeg("tapSeg", "tap", function (tap) {
     S.tap = tap; store.set("tap", tap);
-    var t = { left: "좌클릭", right: "우클릭", double: "더블클릭", drag: "드래그" }[tap];
-    $("tapHint").textContent = "화면을 톡 누르면 그 자리를 " + t + "해요. 리플은 즉시, PC 반영은 1왕복.";
-    wrap.style.touchAction = tap === "drag" ? "none" : "manipulation";
+    var t = { left: "좌클릭", right: "우클릭", double: "더블클릭" }[tap] || "좌클릭";
+    $("tapHint").textContent = "톡 = " + t + " · 길게(0.35초) = 우클릭 · 끌기 = 드래그 · 두 손가락 = 스크롤";
+    applyTouchAction();
   });
 
   // 저장된 값 복원
@@ -1074,7 +1207,7 @@
     fpsBtns.forEach(function (b) { b.classList.toggle("on", Number(b.dataset.fps) === Number(S.fps)); });
     var tapBtns = $("tapSeg").querySelectorAll("button");
     tapBtns.forEach(function (b) { b.classList.toggle("on", b.dataset.tap === S.tap); });
-    wrap.style.touchAction = S.tap === "drag" ? "none" : "manipulation";
+    applyTouchAction();
     var range = $("padSensRange");
     if (range) {
       range.value = String(clamp(Number(S.padSens) || 2.2, 1, 4));
@@ -1101,6 +1234,7 @@
         img.style.width = "100%";
         img.style.height = "100%";
       }
+      applyTouchAction();
     });
   });
 
