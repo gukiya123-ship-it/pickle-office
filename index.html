@@ -285,20 +285,20 @@
   <section class="hero">
     <div class="hero-copy">
       <span class="live"><i class="dot"></i>비서실 가동 중</span>
-      <h2>오늘은 <em>세미나일지 23:59</em>가 제일 급해요</h2>
-      <p class="lede">오늘(12/13 일) 밤 11시 59분 경영학세미나 수업일지(100점) 마감이에요. 10시~23시엔 309관 퇴관 추가 신청창이 열리고, 오후 3시 스터디룸(승인 완료), 저녁 8시 전 쿠팡 도착 예정이야. 12/15(화)엔 인문AI·회계감사 기말고사가 몰려 있어요.</p>
+      <h2>내일 <em>기말 두 개</em>가 몰려 있어요</h2>
+      <p class="lede">오늘(12/14 월)은 캘린더가 비어 있어요. 내일 09:00 인문사회와AI(310관 728호) → 13:30 회계감사 기말이 연달아 있어서, 오늘 안에 회계감사 시험 장소 확인과 세미나 수업일지 지각 제출 확인, 생활관 짐 싸기를 시작하면 돼요.</p>
       <div class="countdown">
         <div class="cd-row">
           <div>
-            <div class="cap">가장 가까운 마감 · 12/13(일) 23:59</div>
-            <div class="cd-title">경영학세미나 기말시험 대체 수업일지 (100점)</div>
+            <div class="cap">가장 가까운 마감 · 내일 12/15(화) 09:00</div>
+            <div class="cd-title">인문사회와AI 기말고사 · 310관 728호</div>
           </div>
           <div class="cd-time"><b id="cdSub">--</b><span>남음</span></div>
         </div>
         <div class="cd-row">
           <div>
-            <div class="cap">다음 일정 · 12/15(화) ~ 12/17(목)</div>
-            <div class="cd-title">인문AI(09:00) · 회계감사(13:30) · QM05(10:30)</div>
+            <div class="cap">이어서 · 12/15(화) ~ 12/17(목)</div>
+            <div class="cd-title">회계감사(13:30) · QM05(12/17 10:30)</div>
           </div>
           <div class="cd-next">12/15 · 12/17</div>
         </div>
@@ -318,28 +318,28 @@
       <div class="k">가장 급한 일정
         <span class="ic" style="background:#FFE7EE;color:#D23E64"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3 1.8"/></svg></span>
       </div>
-      <div class="v">세미나일지</div>
-      <div class="s">오늘 23:59 · 퇴관 신청 10~23시</div>
+      <div class="v">인문AI 기말</div>
+      <div class="s">내일 09:00 · 310관 728호</div>
     </button>
     <button class="stat" type="button" data-goto="study">
       <div class="k">이번 주 마감
         <span class="ic" style="background:var(--warnbg);color:var(--warn)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4.5 8.5h15M8 3.8v3M16 3.8v3M4.5 12h15v7.2h-15z"/></svg></span>
       </div>
-      <div class="v">11<small>건</small></div>
-      <div class="s">12/13 ~ 12/19</div>
+      <div class="v">7<small>건</small></div>
+      <div class="s">12/14 ~ 12/20</div>
     </button>
     <button class="stat" type="button" data-goto="life">
       <div class="k">회신·확인 대기
         <span class="ic" style="background:var(--bluebg);color:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6.5h16v11H4z"/><path d="M4 7l8 6 8-6"/></svg></span>
       </div>
-      <div class="v">9<small>건</small></div>
-      <div class="s">에브리타임 · 1Password · CI·PR</div>
+      <div class="v">8<small>건</small></div>
+      <div class="s">세미나 지각제출 · 계정 보안 · PR</div>
     </button>
     <button class="stat" type="button" data-goto="routine">
       <div class="k">자동 루틴
         <span class="ic" style="background:var(--greenbg);color:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4.2h-4.2"/></svg></span>
       </div>
-      <div class="v">9<small>개</small></div>
+      <div class="v">11<small>개</small></div>
       <div class="s">매일 자동으로 돌아가요</div>
     </button>
   </section>
@@ -366,7 +366,7 @@
   </section>
 
   <footer class="foot">
-    <div>체크한 항목과 테마는 이 기기에만 저장돼요. 2026-12-13 06:12 기준.</div>
+    <div>체크한 항목과 테마는 이 기기에만 저장돼요. 2026-12-14 06:15 기준.</div>
     <div class="r"><button class="ghost" id="reset" type="button">완료 초기화</button></div>
   </footer>
 </div>
@@ -384,43 +384,40 @@
   var CATNAME = {study:"학업·시험", life:"생활·택배", money:"투자·카드", routine:"루틴"};
 
   var ITEMS = [
-    {id:"s-seminar", cat:"study", title:"경영학세미나 기말시험 대체 수업일지 (100점)", when:"12/13 (일) 23:59 마감", note:"r2 73% · 축약4 35% · 축약6 2% 초안 완료 · 최종 선택·eClass 제출 대기", tone:"urgent", badge:"오늘 마감"},
-    {id:"s-inmun-exam", cat:"study", title:"인문사회와AI 기말고사", when:"12/15 (화) 09:00~10:50", note:"310관 728호 · 9~15강 · 7시 응시는 eClass 댓글 신청", tone:"soon", badge:"D-2"},
-    {id:"s-audit", cat:"study", title:"회계감사(Ⅰ) 기말고사", when:"12/15 (화) 13:30~14:45", note:"장소 미기재 · 평소 310관 819호 · 10분 전 팝업", tone:"soon", badge:"D-2"},
+    {id:"s-inmun-exam", cat:"study", title:"인문사회와AI 기말고사", when:"12/15 (화) 09:00~10:50", note:"310관 728호 · 9~15강 · 7시 응시는 eClass 댓글 신청", tone:"urgent", badge:"내일 09:00"},
+    {id:"s-audit", cat:"study", title:"회계감사(Ⅰ) 기말고사", when:"12/15 (화) 13:30~14:45", note:"장소 확인 필요 · eClass 공지 재확인 중 (평소 310관 819호)", tone:"urgent", badge:"내일 13:30"},
     {id:"s-hw12", cat:"study", title:"회계감사(Ⅰ) 과제 12 (감사결과의 보고)", when:"12/15 (화) 23:59", note:"16장 · 12/9 10:35 미리 제출 · 채점 전", tone:"auto", badge:"제출됨"},
-    {id:"s-qm05", cat:"study", title:"QM05 기말고사", when:"12/17 (목) 10:30~11:45", note:"310관 605호 · closed book · 노트북/태블릿 필수 · Handout 2·3·4·6·7", tone:"soon", badge:"D-4"},
-    {id:"s-pack", cat:"study", title:"생활관 짐 싸기", when:"12/13 (일) 종일", note:"퇴관 일주일 전 · 정규퇴관 12/20", tone:"plain", badge:"오늘"},
-    {id:"s-moveout", cat:"study", title:"생활관 정기 퇴관", when:"12/20 (일) ~ 12/22 (화) 09:00~17:00", note:"점심 12~13시 제외 · 출입카드 반납·퇴실 점검", tone:"plain", badge:"D-7"},
-    {id:"s-plan", cat:"study", title:"겨울방학 실행계획서", when:"12/23 (수) 01:59", note:"eClass · 방학 계획서 제출", tone:"plain", badge:"D-10"},
-    {id:"s-inmun4", cat:"study", title:"인문사회와AI 과제 #4", when:"12/21 (월) 23:59", note:"12/8 09:44 교수님께 메일로 제출(.ipynb 30KB) · 수신 확인 메일 없음", tone:"auto", badge:"제출함"},
+    {id:"s-seminar", cat:"study", title:"경영학세미나 수업일지 eClass 지각 제출", when:"12/13 (일) 23:59 마감 지남", note:"27,191자 · AI 2%·표절 1% 원본틀 완성본 보관 중 · 지각 제출창 확인 대기", tone:"wait", badge:"확인 대기"},
+    {id:"s-qm05", cat:"study", title:"QM05 기말고사", when:"12/17 (목) 10:30~11:45", note:"310강의실 #605 · closed book · 노트북·태블릿 필수", tone:"soon", badge:"D-3"},
+    {id:"s-pack", cat:"study", title:"생활관 짐 싸기", when:"12/14 (월) ~ 12/19 (토)", note:"퇴관 일주일 전 · 정규퇴관 12/20", tone:"plain", badge:"이번 주"},
+    {id:"s-moveout", cat:"study", title:"생활관 정규 퇴관", when:"12/20 (일) ~ 12/22 (화) 09:00~17:00", note:"점심 12~13시 제외 · 출입카드 반납·퇴실 점검", tone:"plain", badge:"D-6"},
+    {id:"s-inmun4", cat:"study", title:"인문사회와AI 과제 #4", when:"12/21 (월) 23:59", note:"12/8 09:44 조교님께 메일 제출(.ipynb 30KB) · 수신 확인 없음", tone:"auto", badge:"제출함"},
+    {id:"s-plan", cat:"study", title:"경영사례연구 겨울방학 실행계획서", when:"12/23 (수) 01:59", note:"eClass · Special Project", tone:"plain", badge:"D-9"},
 
-    {id:"l-coupang", cat:"life", title:"쿠팡 로켓배송 도착 확인", when:"오늘 (12/13) 20:00 전 보장", note:"육식토끼 블랙페퍼 100g×5 · 훈제란 20구 · 흑미밥 130g×6 · 23,670원", tone:"soon", badge:"오늘 20:00"},
-    {id:"l-amanda", cat:"life", title:"아만다 개인정보 유출 대응", when:"12/11 (금) 19:37 메일", note:"비밀번호 해시 유출 · 아만다 + 같은 비번 사이트 변경", tone:"urgent", badge:"오늘 안에"},
-    {id:"l-moveapply2", cat:"life", title:"생활관 309관 남자 퇴관 추가 신청", when:"오늘 (12/13) 10:00 ~ 23:00", note:"12/9 본신청 미확인 시 · 선착순 · 알림 10분 전", tone:"urgent", badge:"오늘 10:00"},
-    {id:"l-everytime", cat:"life", title:"에브리타임 새 기기 로그인 확인", when:"12/12 (토) 15:10 로그인", note:"IP 211.206.104.153 · 본인 아니면 차단 링크 12/13 15:10까지", tone:"urgent", badge:"확인 필요"},
-    {id:"l-studyroom", cat:"life", title:"스터디룸03 (3층) 15:00~17:00", when:"오늘 (12/13)", note:"학술정보원 3층 · 이제우·김덕운·박세연 동반 · 승인 완료", tone:"auto", badge:"승인"},
-    {id:"l-nb", cat:"life", title:"뉴발란스 860 스타일 후기", when:"12/15 (화)", note:"1,500원 · MyNB 앱은 12/31 종료", tone:"plain", badge:"D-2"},
-    {id:"l-1pw", cat:"life", title:"1Password 이메일 인증", when:"12/11 (금) 03:17 도착", note:"가입 후 메일 확인 미완 · 인증 눌러야 계정 사용 가능", tone:"wait", badge:"확인 필요"},
-    {id:"l-security", cat:"life", title:"새 로그인·앱 연결 확인", when:"12/12 ~ 12/13 새벽", note:"GPTZero·Quillbot·Solvely 등 5곳 Google 계정 공유 메일 · OpenRouter Windows 크롬", tone:"wait", badge:"확인 필요"},
-    {id:"l-phone", cat:"life", title:"폰유즈(데이지) v0.0.53 배포", when:"12/13 05:37 커밋", note:"v0.0.52 릴리스 04:24 · v0.0.53은 CI lint 실패로 태그 전 · 웹검색·영수증 카드 포함", tone:"wait", badge:"진행 중"},
-    {id:"l-ci", cat:"life", title:"GitHub CI·Release check 실패 정리", when:"v0.0.48 ~ v0.0.53", note:"CI lint 오류(0.0.53) + Release 에셋 파일명 불일치 · 원하면 워크플로 수리", tone:"wait", badge:"결정 대기"},
-    {id:"l-pr", cat:"life", title:"정승찬 님 PR #1 · 한국앱 패치 반영", when:"PR 12/11 · 패치 12/11 17:04", note:"improve/speed-and-intelligence · 2,856줄 패치 포크(0.0.5x) 충돌 검토", tone:"wait", badge:"대기"},
+    {id:"l-nb", cat:"life", title:"뉴발란스 860 스타일 후기", when:"12/15 (화) 마감", note:"1,500원 · MyNB 앱은 12/31 종료", tone:"soon", badge:"내일 마감"},
+    {id:"l-vibe", cat:"life", title:"네이버 VIBE 종료 대비 백업", when:"12/31 (목) 14:00 서비스 종료", note:"플레이리스트·MP3 챙길 게 있는지 확인", tone:"plain", badge:"D-17"},
+    {id:"l-security", cat:"life", title:"계정 보안 정리 (구글 가족 그룹·990원 구독핀·낯선 로그인)", when:"12/10 경고 이후 미정리", note:"아만다 비밀번호 변경 포함 · 1Password 새 기기 경고", tone:"wait", badge:"확인 필요"},
+    {id:"l-1pw", cat:"life", title:"1Password 이메일 인증", when:"12/11 (금) 03:17 도착", note:"메일 인증 눌러야 계정 사용 가능", tone:"wait", badge:"확인 필요"},
+    {id:"l-phone", cat:"life", title:"폰유즈(데이지) v0.0.55 → v0.0.56", when:"12/13 05:37 v0.0.55 배포 완료", note:"실기기 확인 · 백그라운드·내부 UI·호출어·통화 폴백 4대 오류 수정 착수 대기", tone:"wait", badge:"다음 버전"},
+    {id:"l-ci", cat:"life", title:"GitHub CI·Release check 실패 정리", when:"v0.0.48 ~ v0.0.55", note:"APK은 정상 빌드 · 릴리스 파일명 패턴 불일치 · 워크플로 고칠지 결정", tone:"wait", badge:"결정 대기"},
+    {id:"l-pr", cat:"life", title:"정승찬 님 PR #1 · 저녁 제안 답장", when:"PR 12/11 · 제안 12/13", note:"improve/speed-and-intelligence 2,856줄 패치 포크 충돌 검토", tone:"wait", badge:"대기"},
+    {id:"l-student", cat:"life", title:"깃허브 학생팩 남은 혜택", when:"34개 중 23개 수령", note:"Azure $100·1Password·Termius 등 11개는 카드·보안문자 필요해 보류", tone:"plain", badge:"보류"},
 
-    {id:"m-factchat", cat:"money", title:"FactChat 12월 AI 토큰 한도 $410", when:"12/15 (화) 기한", note:"12/10~12/18 추가 상향 · 기말 대비", tone:"soon", badge:"D-2"},
-    {id:"m-toss", cat:"money", title:"토스증권 지정가 7건 결과", when:"12/10 09:50 만료", note:"체결·소멸 아직 확인 안 됨", tone:"wait", badge:"확인 필요"},
-    {id:"m-alert", cat:"money", title:"5분 시세 알림 재개 여부", when:"FOMC 끝난 뒤", note:"재개할지 답 대기 · 먼저 주식 얘기 안 함", tone:"wait", badge:"결정 대기"},
-    {id:"m-openrouter", cat:"money", title:"OpenRouter 크레딧 충전 $6.38", when:"12/13 결제 카드 대기", note:"치퍼 인퍼런스 $25 충전 완료(잔액 $27.93) · OpenRouter는 결제 카드 입력 대기", tone:"wait", badge:"결제 대기"},
-    {id:"m-samsung", cat:"money", title:"삼성카드 iD SELECT UP 실적 132,250 / 300,000원", when:"12/31 (목)까지", note:"44.1% · 캐시백 22만 원 조건 · 12/3 기준", tone:"soon", badge:"D-18"},
+    {id:"m-openrouter", cat:"money", title:"OpenRouter 크레딧 충전 (잔액 -$0.11)", when:"최소 $5 충전 필요", note:"치퍼 인퍼런스 $25 충전 완료(잔액 $27.93) · 카드 입력 대기", tone:"wait", badge:"결제 대기"},
+    {id:"m-toss", cat:"money", title:"토스증권 지정가 7건 결과", when:"12/10 09:50 만료", note:"체결·소멸 확인 안 됨", tone:"wait", badge:"확인 필요"},
+    {id:"m-samsung", cat:"money", title:"삼성카드 iD SELECT UP 실적 132,250 / 300,000원", when:"12/31 (목)까지", note:"44.1% · 캐시백 22만 원 조건 · 12/3 기준", tone:"soon", badge:"D-17"},
 
     {id:"r1", cat:"routine", title:"아침 브리핑", when:"매일 06:00", note:"흑석동 날씨 시간대별 + 308관 식단 + 코디 사진", tone:"auto", badge:"자동"},
     {id:"r2", cat:"routine", title:"녹내장 안약 알림", when:"매일 07:55 · 19:55", note:"", tone:"auto", badge:"자동"},
-    {id:"r3", cat:"routine", title:"eClass 과제·자료 점검", when:"매일 08:30 · 20:00", note:"새 과제와 자료, 24시간 내 미제출 확인", tone:"auto", badge:"자동"},
-    {id:"r4", cat:"routine", title:"캘린더 동기화", when:"매일 07:30 · 21:00", note:"구글·eClass → 네이버 캘린더", tone:"auto", badge:"자동"},
-    {id:"r5", cat:"routine", title:"내일 308관 식단 알림", when:"매일 22:00", note:"", tone:"auto", badge:"자동"},
-    {id:"r6", cat:"routine", title:"일정 15분 전 알림", when:"매일 · 5분마다 확인", note:"구글·네이버 캘린더 · 회계감사 수업 알림은 제외", tone:"auto", badge:"자동"},
-    {id:"r7", cat:"routine", title:"AI 신규 모델 출시 확인", when:"일요일 10:00", note:"", tone:"auto", badge:"주간"},
-    {id:"r8", cat:"routine", title:"구글 시트 작업함 자동 처리", when:"5분마다 자동", note:"Pickle Desk Tasks 탭 확인", tone:"auto", badge:"자동"},
-    {id:"r9", cat:"routine", title:"피클 비서실 업데이트", when:"매일 06:10", note:"이 페이지 갱신 후 푸시", tone:"auto", badge:"자동"}
+    {id:"r3", cat:"routine", title:"캘린더 동기화", when:"매일 07:30 · 21:00", note:"구글·eClass → 네이버 캘린더", tone:"auto", badge:"자동"},
+    {id:"r4", cat:"routine", title:"영어 스피킹 연습 전화", when:"매일 08:00", note:"OPIc IH 대비", tone:"auto", badge:"자동"},
+    {id:"r5", cat:"routine", title:"eClass 과제·자료 점검", when:"매일 08:30 · 20:00", note:"새 과제와 자료, 24시간 내 미제출 확인", tone:"auto", badge:"자동"},
+    {id:"r6", cat:"routine", title:"네이버 매일 출석 적립", when:"매일 09:10", note:"", tone:"auto", badge:"자동"},
+    {id:"r7", cat:"routine", title:"내일 308관 식단 알림", when:"매일 22:00", note:"", tone:"auto", badge:"자동"},
+    {id:"r8", cat:"routine", title:"일정 15분 전 알림", when:"매일 · 5분마다 확인", note:"구글·네이버 캘린더 · 회계감사 수업 알림은 제외", tone:"auto", badge:"자동"},
+    {id:"r9", cat:"routine", title:"AI 신규 모델 출시 확인", when:"일요일 10:00", note:"", tone:"auto", badge:"주간"},
+    {id:"r10", cat:"routine", title:"구글 시트 작업함 자동 처리", when:"5분마다 자동", note:"Pickle Desk Tasks 탭 확인", tone:"auto", badge:"자동"},
+    {id:"r11", cat:"routine", title:"피클 비서실 업데이트", when:"매일 06:10", note:"이 페이지 갱신 후 푸시", tone:"auto", badge:"자동"}
   ];
 
   var KEY = "pickle-office-v1";
@@ -558,9 +555,10 @@
   /* ---- clock, countdown, next alarm ---- */
   var WD = ["일","월","화","수","목","금","토"];
   var ALARMS = [[6,0,"06:00 아침 브리핑"],[6,10,"06:10 비서실 업데이트"],[7,30,"07:30 캘린더 동기화"],[7,55,"07:55 안약 알림"],
-                [8,30,"08:30 eClass 점검"],[19,55,"19:55 안약 알림"],[20,0,"20:00 eClass 점검"],
+                [8,0,"08:00 영어 스피킹 연습"],[8,30,"08:30 eClass 점검"],[9,10,"09:10 네이버 출석"],
+                [19,55,"19:55 안약 알림"],[20,0,"20:00 eClass 점검"],
                 [21,0,"21:00 캘린더 동기화"],[22,0,"22:00 내일 식단 알림"]];
-  var DEADLINE = new Date("2026-12-13T23:59:00+09:00").getTime();
+  var DEADLINE = new Date("2026-12-15T09:00:00+09:00").getTime();
 
   function pad(n){ return n < 10 ? "0" + n : "" + n; }
 
