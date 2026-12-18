@@ -285,8 +285,8 @@
   <section class="hero">
     <div class="hero-copy">
       <span class="live"><i class="dot"></i>비서실 가동 중</span>
-      <h2>오늘은 <em>퇴관 준비</em>, 짐부터 싸 두세요</h2>
-      <p class="lede">오늘(12/18 금)은 캘린더에 잡힌 일정이 없어요. 모레(12/20) 09:00부터 309관 정규 퇴관이라 오늘·내일 짐 싸기와 대전행 KTX를 정리해 두고, 12/20 만료되는 Educative $35 크레딧도 마감 전에 확인해야 해요. 어제 운영관리 기말은 정상 제출(채점 대기)됐고, OpenLux $2.00 충전과 데이지 v0.0.76 배포까지 끝났어요.</p>
+      <h2>오늘은 <em>퇴관 하루 전</em>, 짐부터 싸 두세요</h2>
+      <p class="lede">오늘(12/19 토)은 시간 지정 일정이 없어요. 내일(12/20) 09:00부터 309관 정규 퇴관이라 오늘 짐 싸기와 대전행 KTX를 정리해 두고, 12/20 만료되는 Educative $35 크레딧도 마감 전에 확인해야 해요. 밤새 경영사례연구 겨울방학 실행계획서(AI 0%·표절 6%)와 기말고사 대체과제 v16(AI 6%·표절 1%) 완성본을 보냈으니 eClass 제출만 남았고, 시주쿠 복구·데이지 v0.0.79 배포·DroidDive AQ. 패치 APK 전달까지 끝났어요.</p>
       <div class="countdown">
         <div class="cd-row">
           <div>
@@ -319,21 +319,21 @@
         <span class="ic" style="background:#FFE7EE;color:#D23E64"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3 1.8"/></svg></span>
       </div>
       <div class="v">정규 퇴관</div>
-      <div class="s">D-2 · 12/20 09:00 309관</div>
+      <div class="s">D-1 · 12/20 09:00 309관</div>
     </button>
     <button class="stat" type="button" data-goto="study">
       <div class="k">이번 주 마감
         <span class="ic" style="background:var(--warnbg);color:var(--warn)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4.5 8.5h15M8 3.8v3M16 3.8v3M4.5 12h15v7.2h-15z"/></svg></span>
       </div>
       <div class="v">5<small>건</small></div>
-      <div class="s">12/19 ~ 12/23</div>
+      <div class="s">12/20 ~ 12/25</div>
     </button>
     <button class="stat" type="button" data-goto="life">
       <div class="k">회신·확인 대기
         <span class="ic" style="background:var(--bluebg);color:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6.5h16v11H4z"/><path d="M4 7l8 6 8-6"/></svg></span>
       </div>
-      <div class="v">12<small>건</small></div>
-      <div class="s">Codex·에타 로그인 · 미니앱 스토어</div>
+      <div class="v">13<small>건</small></div>
+      <div class="s">DroidDive·계정 보안·스토어</div>
     </button>
     <button class="stat" type="button" data-goto="routine">
       <div class="k">자동 루틴
@@ -366,7 +366,7 @@
   </section>
 
   <footer class="foot">
-    <div>체크한 항목과 테마는 이 기기에만 저장돼요. 2026-12-18 06:15 기준.</div>
+    <div>체크한 항목과 테마는 이 기기에만 저장돼요. 2026-12-19 06:15 기준.</div>
     <div class="r"><button class="ghost" id="reset" type="button">완료 초기화</button></div>
   </footer>
 </div>
@@ -384,26 +384,30 @@
   var CATNAME = {study:"학업·시험", life:"생활·택배", money:"투자·카드", routine:"루틴"};
 
   var ITEMS = [
-    {id:"s-moveout", cat:"study", title:"생활관 정규 퇴관", when:"12/20 (일) ~ 12/22 (화) 09:00~17:00", note:"점심 12~13시 제외 · 비품점검표·청소 후 출입카드 반납 · 퇴관 3일 모두 10분 전 알림", tone:"urgent", badge:"D-2"},
-    {id:"s-pack", cat:"study", title:"생활관 짐 싸기", when:"12/18 (금) ~ 12/19 (토)", note:"퇴관 12/20 전까지 · 비품점검표·출입카드 준비 · 대전행 KTX 예매 여부 확인", tone:"soon", badge:"D-1"},
+    {id:"s-moveout", cat:"study", title:"생활관 정규 퇴관", when:"12/20 (일) ~ 12/22 (화) 09:00~17:00", note:"점심 12~13시 제외 · 사전 예약 시간대·비품점검표·청소 후 출입카드 반납 · 퇴관 3일 모두 10분 전 알림", tone:"urgent", badge:"D-1"},
+    {id:"s-pack", cat:"study", title:"생활관 짐 싸기", when:"12/19 (토) ~ 12/20 (일) 오전", note:"퇴관 전까지 · 비품점검표·출입카드 준비 · 대전행 KTX 예매 여부 확인", tone:"urgent", badge:"D-1"},
     {id:"s-qm05", cat:"study", title:"운영관리(QM05) 기말 성적", when:"12/17 (목) 제출 완료", note:"eClass 퀴즈 1차 시도 74분 · 목록의 0/100은 미채점 표시 · 성적 게시되면 알려 줄게", tone:"wait", badge:"채점 대기"},
-    {id:"s-inmun4", cat:"study", title:"인문사회와AI 과제 #4", when:"12/21 (월) 23:59", note:"배점 100점 · 12/8 09:38 조교님께 이미 발송 · eClass 중복 제출 여부 확인 필요", tone:"wait", badge:"D-3"},
-    {id:"s-plan", cat:"study", title:"경영사례연구 겨울방학 실행계획서", when:"12/23 (수) 01:59", note:"eClass · Special Project 배점 100점 · 미제출해도 감점 없음", tone:"plain", badge:"D-5"},
+    {id:"s-inmun4", cat:"study", title:"인문사회와AI 과제 #4", when:"12/21 (월) 23:59", note:"배점 100점 · 12/8 09:38 조교님께 이미 발송 · eClass 중복 제출 여부 확인 필요", tone:"soon", badge:"D-2"},
+    {id:"s-esg16", cat:"study", title:"ESG 16주차 온라인 강의 3/3", when:"12/21 (월) 마감", note:"12/15 18:56 기준 3/3 출석 완료(지각·결석 0) · 마감 전 출결현황 한 번 더 확인", tone:"plain", badge:"D-2"},
+    {id:"s-plan", cat:"study", title:"경영사례연구 겨울방학 실행계획서", when:"12/23 (수) 01:59", note:"카피킬러 AI 0%·표절 6% 완성본 전달(00393064319) · 배점 100점 · eClass 직접 제출 대기", tone:"soon", badge:"D-4"},
+    {id:"s-final", cat:"study", title:"경영사례연구 기말고사 대체 과제", when:"12/25 (금) 23:59", note:"v16 AI 6%·표절 1% 최저본 전달(00393131382) · PDF 업로드 · 배점 100점 · eClass 직접 제출 대기", tone:"soon", badge:"D-6"},
 
+    {id:"l-droiddive", cat:"life", title:"DroidDive AQ. 패치 APK 재설치", when:"12/19 01:34 패치 APK 전달", note:"기존 앱 삭제 후 droiddive-0.1.0-alpha.3-aq-fix.apk 설치 · 금고 GEMINI_LIVE_API_KEY 입력·권한 5/5 세팅 마무리", tone:"wait", badge:"재설치 대기"},
+    {id:"l-palrago", cat:"life", title:"팔라고 고구마라떼 기프티콘 20% 할인 판매 등록", when:"12/18 22:06 다시 중단", note:"갤러리에서 고구마라떼 썸네일 찾음 · DroidPod 일시정지 풀리면 재개 · 민국2님 계정", tone:"wait", badge:"재개 대기"},
+    {id:"l-vmos", cat:"life", title:"폰 안 안드로이드 VM(VMOS+) 설치", when:"12/18 16:15 Play 스토어 설치 직전 중단", note:"com.vmos.virtual 15MB · DroidPod 일시정지로 멈춤 · VMOSCloud(클라우드폰)와 구분", tone:"wait", badge:"재개 대기"},
     {id:"l-codex", cat:"life", title:"OpenAI Codex 새 로그인 확인", when:"12/17 23:22 · 대구(KR) Android", note:"Codex 앱 Chrome Mobile · 본인이 아니면 바로 비밀번호 변경·전체 로그아웃", tone:"wait", badge:"확인 필요"},
     {id:"l-eta", cat:"life", title:"에브리타임 새 기기 로그인 확인", when:"12/17 01:28 / IP 211.206.104.153", note:"12/16 OpenLux 접속과 같은 PC IP · 본인 로그인인지 아직 확인 안 됨", tone:"wait", badge:"확인 필요"},
     {id:"l-store", cat:"life", title:"피클 미니앱 스토어 최신판 교체", when:"12/17 21:19 요청 · 크레딧 소진으로 중단", note:"picklestore.eddiessite.com relay index.html·app.py 반영", tone:"wait", badge:"재개 대기"},
-    {id:"l-phone", cat:"life", title:"폰유즈(데이지) v0.0.76", when:"12/17 19:04 배포 · CI·APK 통과", note:"통화·채팅 두뇌 통합 · 같은 와이파이 직통 연결 · 실기기 피드백 대기", tone:"auto", badge:"배포됨"},
-    {id:"l-morphe", cat:"life", title:"Morphe 패치 완료 · 남은 APK 391MB 정리", when:"12/16 20:17 패치 완료", note:"YouTube·YT Music·Reddit·MicroG RE 최신화 · DroidPod 켜면 설치 파일 정리 가능", tone:"wait", badge:"정리 대기"},
+    {id:"l-phone", cat:"life", title:"데이지(폰유즈) v0.0.79 배포 완료", when:"12/18 16:44 배포 · 01:24 추론 끄기", note:"시주쿠 백그라운드 화면 연동 · adb 13.5 정상 · Freefall은 ChatGPT Plus Skydive 403 제한 확인 · 설정 › 시주쿠 셸 권한 허용·실사용 체감 대기", tone:"auto", badge:"배포됨"},
     {id:"l-cheaper", cat:"life", title:"Cheaper Inference 잔액 환불 티켓 CI-001724", when:"12/16 00:57 접수 확인", note:"Priority P2 · 지원팀 답변 대기 · 답장 오면 바로 알림", tone:"wait", badge:"답변 대기"},
-    {id:"l-security", cat:"life", title:"계정 보안 정리 (아만다 유출·구글 가족 그룹·990원 구독핀)", when:"12/11 19:37 아만다 유출 안내", note:"같은 비밀번호 쓰는 사이트 변경 · 낯선 로그인 정리 · 가족 그룹 탈퇴 확인", tone:"wait", badge:"확인 필요"},
-    {id:"l-educative", cat:"life", title:"Educative $35 크레딧 만료", when:"12/20 (일) 만료", note:"연간·2년·평생 구독에만 사용 가능 · 쓸 생각이면 이틀 안에 결제", tone:"soon", badge:"D-2"},
-    {id:"l-ci", cat:"life", title:"GitHub Release 태그 정리", when:"Latest가 v0.0.55에 멈춤", note:"코드·CI·APK는 v0.0.76 · 릴리스 자산명 패턴 고칠지 결정", tone:"wait", badge:"결정 대기"},
+    {id:"l-security", cat:"life", title:"계정 보안 정리 (아만다 유출·구글 가족 그룹·990원 구독핀)", when:"12/11 19:37 아만다 유출 안내", note:"같은 비밀번호 쓰는 사이트 변경 · 낯선 로그인 정리 · 가족 그룹 탈퇴 확인 · 폰 보안 점검", tone:"wait", badge:"확인 필요"},
+    {id:"l-educative", cat:"life", title:"Educative $35 크레딧 만료", when:"12/20 (일) 만료", note:"연간·2년·평생 구독에만 사용 가능 · 쓸 생각이면 내일 안에 결제", tone:"urgent", badge:"D-1"},
+    {id:"l-ship", cat:"life", title:"롯데글로벌로지스 배송비 21,400원 결제", when:"12/18 17:02 카카오페이 결제 완료", note:"16:27 19,400원 결제 → 17:00 취소 → 17:02 21,400원 재결제(2,000원 차이) · 어떤 배송 건인지 확인", tone:"wait", badge:"확인 필요"},
     {id:"l-pr", cat:"life", title:"정승찬 님 PR #1 · 답장", when:"12/16 19:06 이후 변동 없음", note:"OpenPhoneUse 속도·지능 패치 · pc-remote 3.6.0 PR도 같이 대기", tone:"wait", badge:"대기"},
-    {id:"l-vibe", cat:"life", title:"네이버 VIBE 종료 대비 백업", when:"12/31 (목) 14:00 서비스 종료", note:"플레이리스트·MP3 챙길 게 있는지 확인 · NCP·API HUB 프로모션 크레딧도 12/31 만료", tone:"plain", badge:"D-13"},
+    {id:"l-vibe", cat:"life", title:"네이버 VIBE 종료 대비 백업", when:"12/31 (목) 14:00 서비스 종료", note:"플레이리스트·MP3 챙길 게 있는지 확인 · NCP·API HUB 프로모션 크레딧도 12/31 만료", tone:"plain", badge:"D-12"},
 
-    {id:"m-kb", cat:"money", title:"KB증권 앱 필수 업데이트", when:"12/19 (토) 시행", note:"최신 버전이 아니면 간편인증 로그인 불가 · 퇴관 기간 전에 미리 업데이트", tone:"soon", badge:"D-1"},
-    {id:"m-samsung", cat:"money", title:"삼성카드 iD SELECT UP 실적 132,250 / 300,000원", when:"12/31 (목)까지", note:"44.1% · 캐시백 22만 원 조건 · 12/3 기준이라 이후 결제분은 미반영", tone:"soon", badge:"D-13"},
+    {id:"m-kb", cat:"money", title:"KB증권 앱 필수 업데이트", when:"12/19 (토) 시행", note:"최신 버전이 아니면 간편인증 로그인 불가 · 오늘부터 시행 · 퇴관 기간 전에 미리 업데이트", tone:"urgent", badge:"오늘"},
+    {id:"m-samsung", cat:"money", title:"삼성카드 iD SELECT UP 실적 132,250 / 300,000원", when:"12/31 (목)까지", note:"44.1% · 캐시백 22만 원 조건 · 12/3 기준이라 이후 결제분은 미반영", tone:"soon", badge:"D-12"},
     {id:"m-toss", cat:"money", title:"토스증권 잔여 달러 $114.31 확인", when:"12/15 15:00 기준 · 로그인 확인", note:"KORU 8주 $45.04 체결 뒤 남은 금액 · 보유 종목·예수금은 토스 앱에서 직접 확인", tone:"wait", badge:"확인 필요"},
     {id:"m-openrouter", cat:"money", title:"OpenRouter 크레딧 충전 (잔액 -$0.11)", when:"최소 $5 · 총 $6.38", note:"금고에 카드가 없어 결제 카드 입력 대기 · Cheaper는 $27.93 남음", tone:"wait", badge:"결제 대기"},
 
@@ -566,6 +570,7 @@
     {at:"2026-12-20T23:59:00+09:00", cap:"이어서 · 12/20(일) 23:59", title:"Educative $35 크레딧 만료"},
     {at:"2026-12-21T23:59:00+09:00", cap:"다음 · 12/21(월) 23:59", title:"인문사회와AI 과제 #4"},
     {at:"2026-12-23T01:59:00+09:00", cap:"그다음 · 12/23(수) 01:59", title:"경영사례연구 겨울방학 실행계획서"},
+    {at:"2026-12-25T23:59:00+09:00", cap:"다음 주 · 12/25(금) 23:59", title:"경영사례연구 기말고사 대체 과제"},
     {at:"2026-12-31T23:59:00+09:00", cap:"연말 마감 · 12/31(목)", title:"삼성카드 실적 30만 원 · 네이버 VIBE 종료"}
   ];
 
