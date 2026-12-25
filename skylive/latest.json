@@ -1,8 +1,8 @@
 {
-  "versionCode": 1,
-  "versionName": "1.0.0",
-  "apkUrl": "https://drive.usercontent.google.com/download?id=1y2zUakif2rnsl7tzgDDrO3KwMJ5ePrIU&export=download&confirm=t",
-  "sha256": "98e48644d360d4217477e914c62a1c2dc3dfb3b1d94a565d37005dd8f64f4844",
-  "size": 24932241,
-  "notes": "첫 배포: APIMaster 초고속 하이브리드(기본) · gpt-realtime-2.1-mini 실시간 · Gemini Live(보조) · PC 원격(pc-remote 3.7.0) · 핸즈프리 음성 승인"
+  "versionCode": 2,
+  "versionName": "1.0.1",
+  "apkUrl": "https://drive.usercontent.google.com/download?id=1B6B-vMG96pWHQNIYHJ2axLtveUSa0rzi&export=download&confirm=t",
+  "sha256": "c8f3986aea3cb2cb494a6d797b05724091a41f47ddb2554113965d931e3a41a0",
+  "size": 24948625,
+  "notes": "보안·자동 업데이트: 내장 시드 키 제거 · Gemini 키 입력 마스킹 · 6시간 자동 업데이트 확인 · Keystore 키 유지 · 최고 자율성 기본"
 }
