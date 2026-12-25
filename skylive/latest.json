@@ -2,7 +2,7 @@
   "versionCode": 4,
   "versionName": "1.0.3",
   "apkUrl": "https://drive.usercontent.google.com/download?id=1xy7A2d3cWuYvUgDKgtLoY0n8qfI-fQOK&export=download&confirm=t",
-  "sha256": "e8001d82f7c580007f9141134ee00694c84b3812659e6ddb6380d3171812e0e3",
+  "sha256": "e5ad6d8558f393d9cf45e125a7f861f678154920f8edaa2425a41ed995266cb8",
   "size": 25084369,
   "notes": "v1.0.3 보조용 정확도·복구: 접근성 UI 트리(텍스트·클릭·resourceId·bounds)를 스크린샷과 함께 모델에 전달 · tap_node 정확 클릭(ACTION_CLICK→좌표 탭) · 한글 입력 ACTION_SET_TEXT→클립보드 붙여넣기 폴백 · 화면 변화 감지 후 자동 재시도·정직 보고 · 앱 열 때마다 0초 즉시 업데이트 확인"
 }
