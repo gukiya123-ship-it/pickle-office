@@ -1,7 +1,7 @@
 {
-  "versionCode": 3,
-  "versionName": "0.2.1",
-  "apkUrl": "https://drive.usercontent.google.com/download?id=1r_ggq4erc_EJwhXPvKWvG5v38lLFO0ZE&export=download&confirm=t",
-  "sha256": "ac9b17821603477f439bbef9fc167a9e85368b0791839701d8203fff99e7fc81",
-  "notes": "인앱 자동 업데이트 체크 및 원탭 설치 지원"
+  "versionCode": 4,
+  "versionName": "0.2.2",
+  "apkUrl": "https://drive.usercontent.google.com/download?id=1gVmA42RobxXBrsLPGck0xB7zEpDhQWZ9&export=download&confirm=t",
+  "sha256": "6048176fff202c136853a2a8bedcfcdd1485cfd4e868f5e3648cc2c2043198b5",
+  "notes": "동시 멀티 세션 웹 작업 — ＋ 새 채팅으로 옮겨도 다른 작업이 백그라운드에서 계속 실행\n세션 상태 칩(실행 중·확인 대기·완료·오류) · 백그라운드 알림 · 민감 작업 확인창 끄기(최고 자율성) 기본 ON"
 }
