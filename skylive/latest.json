@@ -1,8 +1,8 @@
 {
-  "versionCode": 2,
-  "versionName": "1.0.1",
-  "apkUrl": "https://drive.usercontent.google.com/download?id=1B6B-vMG96pWHQNIYHJ2axLtveUSa0rzi&export=download&confirm=t",
-  "sha256": "c8f3986aea3cb2cb494a6d797b05724091a41f47ddb2554113965d931e3a41a0",
-  "size": 24948625,
-  "notes": "보안·자동 업데이트: 내장 시드 키 제거 · Gemini 키 입력 마스킹 · 6시간 자동 업데이트 확인 · Keystore 키 유지 · 최고 자율성 기본"
+  "versionCode": 3,
+  "versionName": "1.0.2",
+  "apkUrl": "https://drive.usercontent.google.com/download?id=1f12zDdDUU5cFpMTId10IVOhPvd-ir8w3&export=download&confirm=t",
+  "sha256": "6b8a8147eb42fc563b36636c8622802644e87b1d45784cd0dd605e1fc17dae76",
+  "size": 25018833,
+  "notes": "v1.0.2 Joyride 보강: 빠른 설정 타일 · 홈 화면 원탭 위젯 · 마이크 음소거 토글 · Android 14+ 기본 디스플레이 화면 공유 · 접근성 재연결 6초 대기 · 실시간 동작 포인터/캡션 오버레이 · 프레임 타임스탬프 충돌 방지 · 과금/한도 안내 · 세션 자동 종료(10/20/30분 선택)"
 }
