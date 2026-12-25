@@ -1,7 +1,7 @@
 {
-  "versionCode": 4,
-  "versionName": "0.2.2",
-  "apkUrl": "https://drive.usercontent.google.com/download?id=1gVmA42RobxXBrsLPGck0xB7zEpDhQWZ9&export=download&confirm=t",
-  "sha256": "6048176fff202c136853a2a8bedcfcdd1485cfd4e868f5e3648cc2c2043198b5",
-  "notes": "동시 멀티 세션 웹 작업 — ＋ 새 채팅으로 옮겨도 다른 작업이 백그라운드에서 계속 실행\n세션 상태 칩(실행 중·확인 대기·완료·오류) · 백그라운드 알림 · 민감 작업 확인창 끄기(최고 자율성) 기본 ON"
+  "versionCode": 5,
+  "versionName": "0.2.3",
+  "apkUrl": "https://drive.usercontent.google.com/download?id=1Lv7Y2ZSl_KuST0COB_Oi3CuNgU1zDwJo&export=download&confirm=t",
+  "sha256": "d0d2a74ae74d5d1fc3830792e7a4e28715e0e8f5c50733caea3a7899991d880b",
+  "notes": "동시 작업 대확장 — 기본 5개·최대 8개 동시 실행, 열린 채팅 최대 12개\n메모리 부족(LOW/CRITICAL) 시 완료된 백그라운드 채팅의 WebView 자원만 정리해 OOM 방지"
 }
