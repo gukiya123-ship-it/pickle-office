@@ -1,0 +1,7 @@
+{
+  "versionCode": 3,
+  "versionName": "1.0.2",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1IPPXEbYsKXh6i2axKtGhuZM_PzjzFBh1&export=download&confirm=t",
+  "sha256": "bc1b18db01bd661f05a4e296650630afe64706be74c8938b59031572248e667b",
+  "changelog": "인앱 자동 업데이트 탑재 — 앱 시작·6시간 주기 백그라운드 체크, 새 버전이면 홈 상단 배너\n설정 [업데이트 확인] → 원탭 다운로드 → SHA-256 검증 → 시스템 설치 인텐트 (40dp 작은 버블·타이핑할 때만 표시 유지)"
+}
