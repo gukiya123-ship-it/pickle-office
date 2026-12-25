@@ -1,8 +1,8 @@
 {
   "versionCode": 1,
   "versionName": "1.0.0",
-  "apkUrl": "https://drive.usercontent.google.com/download?id=1_ZaR92b-JK4jauV7EBQNyDVq8N0T6MCz&export=download&confirm=t",
-  "sha256": "8d0e06e82b505b05c87ffd01ab4ad50baf678b2b2e5ab93e661219659dac698f",
+  "apkUrl": "https://drive.usercontent.google.com/download?id=1y2zUakif2rnsl7tzgDDrO3KwMJ5ePrIU&export=download&confirm=t",
+  "sha256": "98e48644d360d4217477e914c62a1c2dc3dfb3b1d94a565d37005dd8f64f4844",
   "size": 24932241,
   "notes": "첫 배포: APIMaster 초고속 하이브리드(기본) · gpt-realtime-2.1-mini 실시간 · Gemini Live(보조) · PC 원격(pc-remote 3.7.0) · 핸즈프리 음성 승인"
 }
